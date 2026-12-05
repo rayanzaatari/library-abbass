@@ -80,7 +80,7 @@ Then open the URL shown in the terminal.
 
 \- \*\*LibrarySystem.Domain\*\*: the entities (Book, Author, Category, Loan, StockMovement) and business rules. It depends on nothing else.
 
-\- \*\*LibrarySystem.Application\*\*: the use cases and interfaces (services) that the app works with. It depends on Domain only.
+- **LibrarySystem.Application**: reserved for the use cases and service interfaces (empty for now; filled in later weeks).
 
 \- \*\*LibrarySystem.Infrastructure\*\*: database access with EF Core: `LibraryDbContext`, the entity configurations and the migrations.
 
