@@ -1,5 +1,5 @@
 ## What does this PR do?
-<!-- Describe the change in 1-3 sentences. Link the issue, e.g. Closes #7 -->
+Adds a CI build workflow that builds and tests the project on every push and PR to develop and main, a pull request template, and a README with the project's purpose, how to run it, and its layers. It also brings the day 5 and task 6 work into develop (the DbContext, entity configurations and the InitialCreate migration). Closes #7
 
 ## How to test it
 <!-- Steps the reviewer can follow to check the change -->
