@@ -12,5 +12,79 @@ Progress so far
 
 \- Created a develop branch. All new work goes through pull requests into develop.
 
-\- Clean-up: removed the template Class1.cs files and added this README.
+\- Clean-up: removed the template Class1.cs files and added this README. 
+
+
+
+\# Library System
+
+
+
+\## Purpose
+
+A full library system with users and admins. Where it manages the library from stocks, book loaning, loan period, return period, authors and categories.. The librarian can lend a book to the client and put it in the system, or even check if there are more copies from the book..
+
+
+
+\## How to run
+
+\### Requirements
+
+\- .NET 11 SDK
+
+\- SQL Server Express (`localhost\\SQLEXPRESS`) and SSMS (optional, to look at the database)
+
+\- EF Core tool, restored from the repo with `dotnet tool restore`
+
+
+
+\### Steps
+
+1\. Clone the repo  and go into the folder:
+
+git clone https://github.com/rayanzaatari/library-abbass.git
+
+cd library-abbass
+
+
+
+2\. Check the connection string `LibraryDb` in `src/LibrarySystem.Web/appsettings.json`. Change the server name if your SQL Server isn't `localhost\\SQLEXPRESS`.
+
+
+
+3\. Restore the tools and create the database:
+
+dotnet tool restore
+
+dotnet ef database update --project src/LibrarySystem.Infrastructure --startup-project src/LibrarySystem.Web
+
+
+
+4\. Run the app:
+
+dotnet run --project src/LibrarySystem.Web
+
+
+
+Then open the URL shown in the terminal.
+
+5\. Run the tests: dotnet test 
+
+
+
+
+
+
+
+\## Project layers
+
+\- \*\*LibrarySystem.Domain\*\*: the entities (Book, Author, Category, Loan, StockMovement) and business rules. It depends on nothing else.
+
+\- \*\*LibrarySystem.Application\*\*: the use cases and interfaces (services) that the app works with. It depends on Domain only.
+
+\- \*\*LibrarySystem.Infrastructure\*\*: database access with EF Core: `LibraryDbContext`, the entity configurations and the migrations.
+
+\- \*\*LibrarySystem.Web\*\*: the ASP.NET Core MVC app (controllers, views, `Program.cs`, `appsettings.json`). This is the startup project.
+
+\- \*\*LibrarySystem.Tests\*\*: the unit tests.
 
