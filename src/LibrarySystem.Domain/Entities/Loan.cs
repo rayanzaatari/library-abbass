@@ -17,7 +17,7 @@ public class Loan
 
     public int Id { get; private set; }
     public int BookId { get; private set; }
-    public Books ?Books { get; private set; }
+    public Book? Book { get; private set; }
     public string BorrowerId { get; private set; } = string.Empty;
     public DateTime BorrowedAtUtc { get; private set; }
     public DateTime DueAtUtc { get; private set; }

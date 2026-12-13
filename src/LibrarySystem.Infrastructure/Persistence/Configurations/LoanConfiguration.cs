@@ -9,7 +9,7 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
     public void Configure(EntityTypeBuilder<Loan> builder)
     {
         builder.Property(l => l.BorrowerId).HasMaxLength(450).IsRequired();
-        builder.HasOne(l => l.Books).WithMany().HasForeignKey(l => l.BookId)
+        builder.HasOne(l => l.Book).WithMany().HasForeignKey(l => l.BookId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(l => l.BorrowerId);
     }

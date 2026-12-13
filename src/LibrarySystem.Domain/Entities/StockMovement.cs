@@ -28,5 +28,5 @@ public class StockMovement
     public StockMovementType Type { get; private set; }
     public int Quantity { get; private set; }
     public DateTime CreatedAtUtc { get; private set; }
-    public Books? Books { get; private set; }
+    public Book? Book { get; private set; }
 }

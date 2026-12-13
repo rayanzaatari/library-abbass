@@ -2,11 +2,11 @@
 
 namespace LibrarySystem.Domain.Entities;
 
-public class Books
+public class Book
 {
-    private Books() { }
+    private Book() { }
 
-    public Books(string isbn, string title, int authorId,int categoryId)
+    public Book(string isbn, string title, int authorId,int categoryId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
         ArgumentException.ThrowIfNullOrWhiteSpace(title);

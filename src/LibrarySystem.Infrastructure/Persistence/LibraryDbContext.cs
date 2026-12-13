@@ -6,7 +6,7 @@ namespace LibrarySystem.Infrastructure.Persistence;
 public class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
     : DbContext(options)
 {
-    public DbSet<Books> Books => Set<Books>();
+    public DbSet<Book> Books => Set<Book>();
     public DbSet<Author> Authors => Set<Author>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Loan> Loans => Set<Loan>();
