@@ -30,7 +30,7 @@ A full library system with users and admins. Where it manages the library from s
 
 \### Requirements
 
-\- .NET 11 SDK
+\- .NET 10 SDK (`10.0.x`)
 
 \- SQL Server Express (`localhost\\SQLEXPRESS`) and SSMS (optional, to look at the database)
 
