@@ -60,7 +60,21 @@ dotnet ef database update --project src/LibrarySystem.Infrastructure --startup-p
 
 
 
-4\. Run the app:
+4\. Set the first staff accounts in user secrets (they are kept on your PC, never in the repo). The Admin is required to manage the system; the Librarian is optional:
+
+dotnet user-secrets set "Seed:Admin:Email" "admin@library.local" --project src/LibrarySystem.Web
+
+dotnet user-secrets set "Seed:Admin:Password" "<a strong password>" --project src/LibrarySystem.Web
+
+dotnet user-secrets set "Seed:Librarian:Email" "librarian@library.local" --project src/LibrarySystem.Web
+
+dotnet user-secrets set "Seed:Librarian:Password" "<a strong password>" --project src/LibrarySystem.Web
+
+On startup the app creates the roles (Admin, Librarian, Borrower) and these accounts if they don't exist yet. Passwords need at least 8 characters with an uppercase letter, a lowercase letter, a digit and a symbol. Anyone who registers on the site becomes a Borrower.
+
+
+
+5\. Run the app:
 
 dotnet run --project src/LibrarySystem.Web
 
@@ -68,7 +82,7 @@ dotnet run --project src/LibrarySystem.Web
 
 Then open the URL shown in the terminal.
 
-5\. Run the tests: dotnet test 
+6\. Run the tests: dotnet test 
 
 
 
