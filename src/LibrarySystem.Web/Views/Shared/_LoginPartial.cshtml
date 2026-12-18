@@ -8,17 +8,17 @@
         </li>
         <li class="nav-item">
             <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                <button type="submit" class="nav-link btn btn-link text-dark">Sign out</button>
+                <button type="submit" class="nav-link btn btn-link text-dark">@L["Nav_SignOut"]</button>
             </form>
         </li>
     }
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a>
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">@L["Nav_Register"]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Sign in</a>
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">@L["Nav_SignIn"]</a>
         </li>
     }
 </ul>
