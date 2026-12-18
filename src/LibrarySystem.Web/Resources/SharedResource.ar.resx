@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>نظام المكتبة</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Nav_Privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Nav_ToggleNavigation" xml:space="preserve">
+    <value>إظهار القائمة أو إخفاؤها</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Nav_SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Language_Label" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Home_Welcome" xml:space="preserve">
+    <value>أهلاً وسهلاً</value>
+  </data>
+  <data name="Home_Intro" xml:space="preserve">
+    <value>تصفّح الفهرس، واستعر الكتب، وتابع إعاراتك.</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="Privacy_Body" xml:space="preserve">
+    <value>لا تحتفظ المكتبة إلا بالمعلومات اللازمة لإدارة حسابك وإعاراتك.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Login_Submit" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>ليس لديك حساب بعد؟</value>
+  </data>
+  <data name="Login_Invalid" xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Login_LockedOut" xml:space="preserve">
+    <value>تم قفل هذا الحساب بعد محاولات فاشلة كثيرة. حاول مرة أخرى بعد بضع دقائق.</value>
+  </data>
+  <data name="Register_Title" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Register_Intro" xml:space="preserve">
+    <value>أنشئ حساب مستعير لتصفّح الفهرس ومتابعة إعاراتك.</value>
+  </data>
+  <data name="Register_Submit" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="AccessDenied_Title" xml:space="preserve">
+    <value>تم رفض الوصول</value>
+  </data>
+  <data name="AccessDenied_Body" xml:space="preserve">
+    <value>ليس لحسابك صلاحية فتح هذه الصفحة.</value>
+  </data>
+  <data name="AccessDenied_Back" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Field_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Field_RememberMe" xml:space="preserve">
+    <value>تذكّرني</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>حقل {0} مطلوب.</value>
+  </data>
+  <data name="Validation_Email" xml:space="preserve">
+    <value>حقل {0} ليس بريداً إلكترونياً صالحاً.</value>
+  </data>
+  <data name="Validation_StringLength" xml:space="preserve">
+    <value>يجب ألا يزيد حقل {0} على {1} حرفاً.</value>
+  </data>
+  <data name="Validation_StringLengthRange" xml:space="preserve">
+    <value>يجب أن يكون طول حقل {0} بين {2} و{1} حرفاً.</value>
+  </data>
+  <data name="Validation_PasswordsDoNotMatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+</root>

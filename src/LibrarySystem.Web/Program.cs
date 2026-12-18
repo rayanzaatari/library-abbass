@@ -1,11 +1,35 @@
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
+using System.Globalization;
+using LibrarySystem.Web;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
+// Localization: all UI text lives in Resources/SharedResource.<culture>.resx.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var supportedCultures = new[] { "en", "ar", "fr" }
+        .Select(name => new CultureInfo(name))
+        .ToList();
+
+    options.DefaultRequestCulture = new RequestCulture("en");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    // The default providers already read ?culture=, then the culture cookie,
+    // then the browser's Accept-Language header, in that order.
+});
+
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    // Validation messages and [Display] names are looked up in SharedResource too.
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(SharedResource)));
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
 
@@ -45,6 +69,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Pick the culture for this request before anything renders text.
+app.UseRequestLocalization();
+
 app.UseRouting();
 
 // Authentication (who are you?) must come before authorization (are you allowed?).

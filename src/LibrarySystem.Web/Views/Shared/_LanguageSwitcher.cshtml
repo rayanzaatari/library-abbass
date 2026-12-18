@@ -1,0 +1,23 @@
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+@inject IOptions<RequestLocalizationOptions> LocalizationOptions
+@{
+    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name;
+    var cultures = LocalizationOptions.Value.SupportedUICultures ?? [];
+    // Come back to the same page (with its query string) after switching.
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}{Context.Request.QueryString}";
+}
+
+<form asp-controller="Language" asp-action="SetLanguage" asp-route-returnUrl="@returnUrl"
+      method="post" class="d-flex align-items-center me-sm-3" role="group" aria-label="@L["Language_Label"]">
+    @foreach (var culture in cultures)
+    {
+        var isCurrent = culture.Name == currentCulture;
+        @* Each language is shown in its own language (English, العربية, français). *@
+        <button type="submit" name="culture" value="@culture.Name" lang="@culture.Name"
+                class="btn btn-sm @(isCurrent ? "btn-primary" : "btn-outline-secondary") ms-1"
+                aria-pressed="@(isCurrent ? "true" : "false")">
+            @culture.NativeName
+        </button>
+    }
+</form>
