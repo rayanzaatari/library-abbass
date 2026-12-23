@@ -1,5 +1,8 @@
+using LibrarySystem.Application.Authors;
+using LibrarySystem.Application.Categories;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
+using LibrarySystem.Infrastructure.Persistence.Repositories;
 using System.Globalization;
 using LibrarySystem.Web;
 using Microsoft.AspNetCore.Identity;
@@ -32,6 +35,12 @@ builder.Services.AddControllersWithViews()
             factory.Create(typeof(SharedResource)));
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
+
+// When a class asks for the interface on the left, give it the class on the right.
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Identity: users and roles are stored in LibraryDbContext (the AspNet* tables).
 builder.Services

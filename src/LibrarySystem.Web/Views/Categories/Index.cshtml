@@ -1,0 +1,43 @@
+@model IReadOnlyList<LibrarySystem.Web.Models.Categories.CategoryViewModel>
+@{
+    ViewData["Title"] = L["Categories_Title"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@L["Category_Create"]</a>
+</div>
+
+<partial name="_StatusMessages" />
+
+@if (Model.Count == 0)
+{
+    <p>@L["Categories_Empty"]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Name"]</th>
+                    <th scope="col">@L["Field_BookCount"]</th>
+                    <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.Name</td>
+                        <td>@category.BookCount</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@category.Id">@L["Action_Edit"]</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@category.Id">@L["Action_Delete"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

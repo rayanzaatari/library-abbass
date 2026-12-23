@@ -143,4 +143,91 @@
   <data name="Validation_PasswordsDoNotMatch" xml:space="preserve">
     <value>كلمتا المرور غير متطابقتين.</value>
   </data>
+  <data name="Authors_Title" xml:space="preserve">
+    <value>المؤلفون</value>
+  </data>
+  <data name="Authors_Empty" xml:space="preserve">
+    <value>لا يوجد مؤلفون بعد.</value>
+  </data>
+  <data name="Author_Create" xml:space="preserve">
+    <value>إضافة مؤلف</value>
+  </data>
+  <data name="Author_Edit" xml:space="preserve">
+    <value>تعديل المؤلف</value>
+  </data>
+  <data name="Author_Delete" xml:space="preserve">
+    <value>حذف المؤلف</value>
+  </data>
+  <data name="Author_DeleteConfirm" xml:space="preserve">
+    <value>هل تريد فعلاً حذف هذا المؤلف؟</value>
+  </data>
+  <data name="Author_HasBooks" xml:space="preserve">
+    <value>لا يمكن حذف هذا المؤلف لأن لديه كتباً مسجّلة.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>تمت إضافة المؤلف.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>تم تعديل المؤلف.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>تم حذف المؤلف.</value>
+  </data>
+  <data name="Categories_Title" xml:space="preserve">
+    <value>الفئات</value>
+  </data>
+  <data name="Categories_Empty" xml:space="preserve">
+    <value>لا توجد فئات بعد.</value>
+  </data>
+  <data name="Category_Create" xml:space="preserve">
+    <value>إضافة فئة</value>
+  </data>
+  <data name="Category_Edit" xml:space="preserve">
+    <value>تعديل الفئة</value>
+  </data>
+  <data name="Category_Delete" xml:space="preserve">
+    <value>حذف الفئة</value>
+  </data>
+  <data name="Category_DeleteConfirm" xml:space="preserve">
+    <value>هل تريد فعلاً حذف هذه الفئة؟</value>
+  </data>
+  <data name="Category_HasBooks" xml:space="preserve">
+    <value>لا يمكن حذف هذه الفئة لأنها تحتوي على كتب.</value>
+  </data>
+  <data name="Category_NameTaken" xml:space="preserve">
+    <value>توجد فئة بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>تمت إضافة الفئة.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>تم تعديل الفئة.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>تم حذف الفئة.</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Field_BookCount" xml:space="preserve">
+    <value>الكتب</value>
+  </data>
+  <data name="Action_Heading" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Action_Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Action_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Action_Back" xml:space="preserve">
+    <value>العودة إلى القائمة</value>
+  </data>
 </root>

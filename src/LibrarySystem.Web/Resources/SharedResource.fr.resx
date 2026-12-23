@@ -143,4 +143,91 @@
   <data name="Validation_PasswordsDoNotMatch" xml:space="preserve">
     <value>Les mots de passe ne correspondent pas.</value>
   </data>
+  <data name="Authors_Title" xml:space="preserve">
+    <value>Auteurs</value>
+  </data>
+  <data name="Authors_Empty" xml:space="preserve">
+    <value>Il n'y a pas encore d'auteurs.</value>
+  </data>
+  <data name="Author_Create" xml:space="preserve">
+    <value>Ajouter un auteur</value>
+  </data>
+  <data name="Author_Edit" xml:space="preserve">
+    <value>Modifier l'auteur</value>
+  </data>
+  <data name="Author_Delete" xml:space="preserve">
+    <value>Supprimer l'auteur</value>
+  </data>
+  <data name="Author_DeleteConfirm" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer cet auteur ?</value>
+  </data>
+  <data name="Author_HasBooks" xml:space="preserve">
+    <value>Cet auteur ne peut pas être supprimé car il a encore des livres.</value>
+  </data>
+  <data name="Author_Created" xml:space="preserve">
+    <value>L'auteur a été ajouté.</value>
+  </data>
+  <data name="Author_Updated" xml:space="preserve">
+    <value>L'auteur a été modifié.</value>
+  </data>
+  <data name="Author_Deleted" xml:space="preserve">
+    <value>L'auteur a été supprimé.</value>
+  </data>
+  <data name="Categories_Title" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="Categories_Empty" xml:space="preserve">
+    <value>Il n'y a pas encore de catégories.</value>
+  </data>
+  <data name="Category_Create" xml:space="preserve">
+    <value>Ajouter une catégorie</value>
+  </data>
+  <data name="Category_Edit" xml:space="preserve">
+    <value>Modifier la catégorie</value>
+  </data>
+  <data name="Category_Delete" xml:space="preserve">
+    <value>Supprimer la catégorie</value>
+  </data>
+  <data name="Category_DeleteConfirm" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer cette catégorie ?</value>
+  </data>
+  <data name="Category_HasBooks" xml:space="preserve">
+    <value>Cette catégorie ne peut pas être supprimée car elle contient encore des livres.</value>
+  </data>
+  <data name="Category_NameTaken" xml:space="preserve">
+    <value>Une catégorie portant ce nom existe déjà.</value>
+  </data>
+  <data name="Category_Created" xml:space="preserve">
+    <value>La catégorie a été ajoutée.</value>
+  </data>
+  <data name="Category_Updated" xml:space="preserve">
+    <value>La catégorie a été modifiée.</value>
+  </data>
+  <data name="Category_Deleted" xml:space="preserve">
+    <value>La catégorie a été supprimée.</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Field_BookCount" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Action_Heading" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Action_Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Action_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Action_Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Action_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Action_Back" xml:space="preserve">
+    <value>Retour à la liste</value>
+  </data>
 </root>
