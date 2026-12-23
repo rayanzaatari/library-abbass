@@ -1,0 +1,28 @@
+@model LibrarySystem.Web.Models.Books.BookViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+
+<partial name="_StatusMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">@L["Field_Isbn"]</dt>
+    <dd class="col-sm-9"><bdi>@Model.Isbn</bdi></dd>
+    <dt class="col-sm-3">@L["Field_Author"]</dt>
+    <dd class="col-sm-9">@Model.AuthorName</dd>
+    <dt class="col-sm-3">@L["Field_Category"]</dt>
+    <dd class="col-sm-9">@Model.CategoryName</dd>
+    <dt class="col-sm-3">@L["Field_AvailableCopies"]</dt>
+    <dd class="col-sm-9">@Model.AvailableCopies</dd>
+    <dt class="col-sm-3">@L["Field_TotalCopies"]</dt>
+    <dd class="col-sm-9">@Model.TotalCopies</dd>
+</dl>
+
+@* Hiding the button is only for convenience. The Edit action checks the role again. *@
+@if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian))
+{
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">@L["Action_Edit"]</a>
+}
+<a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Back"]</a>

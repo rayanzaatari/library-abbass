@@ -8,13 +8,7 @@ public class Book
 
     public Book(string isbn, string title, int authorId,int categoryId)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        Isbn = isbn.Trim();
-        Title = title.Trim();
-        AuthorId  = authorId;
-        CategoryId = categoryId;
-
+        UpdateDetails(isbn, title, authorId, categoryId);
     }
 
     public int Id { get; private set;}
@@ -27,6 +21,21 @@ public class Book
     public int TotalCopies { get; private set; }
     public int AvailableCopies { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
+
+    public void UpdateDetails(string isbn, string title, int authorId, int categoryId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        Isbn = NormalizeIsbn(isbn);
+        Title = title.Trim();
+        AuthorId = authorId;
+        CategoryId = categoryId;
+    }
+
+    // "978-0-13-235088-4" and "9780132350884" are the same ISBN, so keep one form.
+    // Without this, the same book could be added twice.
+    public static string NormalizeIsbn(string isbn) =>
+        isbn.Replace("-", "").Replace(" ", "").Trim().ToUpperInvariant();
 
     public void AddCopies(int quantity)
     {

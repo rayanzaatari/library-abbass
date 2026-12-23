@@ -1,0 +1,18 @@
+using LibrarySystem.Domain.Entities;
+
+namespace LibrarySystem.Application.Books;
+
+// What the application needs from the database. The EF Core code that does it
+// is in Infrastructure, so this layer doesn't know which database is used.
+public interface IBookRepository
+{
+    // A null search or categoryId means "don't filter by this".
+    Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId);
+    Task<BookSummary?> GetSummaryAsync(int id);
+    Task<Book?> GetByIdAsync(int id);
+    // exceptId skips the book being edited, so it doesn't clash with itself.
+    Task<bool> IsbnExistsAsync(string isbn, int? exceptId = null);
+    // Saves the book, and its opening stock (if any) as the first stock movement.
+    Task AddAsync(Book book, DateTime nowUtc);
+    Task UpdateAsync(Book book);
+}

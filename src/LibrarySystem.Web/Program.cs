@@ -1,4 +1,5 @@
 using LibrarySystem.Application.Authors;
+using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
@@ -41,6 +42,10 @@ builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
 builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IBookService, BookService>();
+// The clock. Asking for it instead of using DateTime.UtcNow lets tests set the time.
+builder.Services.AddSingleton(TimeProvider.System);
 
 // Identity: users and roles are stored in LibraryDbContext (the AspNet* tables).
 builder.Services

@@ -1,0 +1,79 @@
+@model LibrarySystem.Web.Models.Books.BookListViewModel
+@{
+    ViewData["Title"] = L["Books_Title"];
+    var isStaff = User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@ViewData["Title"]</h1>
+    @if (isStaff)
+    {
+        <a class="btn btn-primary" asp-action="Create">@L["Book_Create"]</a>
+    }
+</div>
+
+<partial name="_StatusMessages" />
+
+@* A GET form puts the search in the URL, so it can be bookmarked and shared. *@
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-md-5">
+        <label for="search" class="form-label">@L["Book_SearchLabel"]</label>
+        <input id="search" name="search" type="search" value="@Model.Search" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label for="categoryId" class="form-label">@L["Field_Category"]</label>
+        <select id="categoryId" name="categoryId" asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+            <option value="">@L["Categories_All"]</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">@L["Action_Search"]</button>
+        @if (Model.IsFiltered)
+        {
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Books")">@L["Action_Clear"]</a>
+        }
+    </div>
+</form>
+
+@if (Model.Books.Count == 0)
+{
+    <p>@(Model.IsFiltered ? L["Books_NoMatch"] : L["Books_Empty"])</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Title"]</th>
+                    <th scope="col">@L["Field_Author"]</th>
+                    <th scope="col">@L["Field_Category"]</th>
+                    <th scope="col">@L["Field_Isbn"]</th>
+                    <th scope="col">@L["Field_AvailableCopies"]</th>
+                    @if (isStaff)
+                    {
+                        <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model.Books)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></td>
+                        <td>@book.AuthorName</td>
+                        <td>@book.CategoryName</td>
+                        <td><bdi>@book.Isbn</bdi></td>
+                        <td>@book.AvailableCopies</td>
+                        @if (isStaff)
+                        {
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@book.Id">@L["Action_Edit"]</a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

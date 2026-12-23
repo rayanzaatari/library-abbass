@@ -230,4 +230,76 @@
   <data name="Action_Back" xml:space="preserve">
     <value>Retour à la liste</value>
   </data>
+  <data name="Books_Title" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Books_Empty" xml:space="preserve">
+    <value>Il n'y a pas encore de livres.</value>
+  </data>
+  <data name="Books_NoMatch" xml:space="preserve">
+    <value>Aucun livre ne correspond à votre recherche.</value>
+  </data>
+  <data name="Book_SearchLabel" xml:space="preserve">
+    <value>Titre, auteur ou ISBN</value>
+  </data>
+  <data name="Book_Create" xml:space="preserve">
+    <value>Ajouter un livre</value>
+  </data>
+  <data name="Book_Edit" xml:space="preserve">
+    <value>Modifier le livre</value>
+  </data>
+  <data name="Book_Created" xml:space="preserve">
+    <value>Le livre a été ajouté.</value>
+  </data>
+  <data name="Book_Updated" xml:space="preserve">
+    <value>Le livre a été modifié.</value>
+  </data>
+  <data name="Book_IsbnTaken" xml:space="preserve">
+    <value>Un livre portant cet ISBN existe déjà.</value>
+  </data>
+  <data name="Book_AuthorNotFound" xml:space="preserve">
+    <value>Cet auteur n'existe plus. Choisissez-en un autre.</value>
+  </data>
+  <data name="Book_CategoryNotFound" xml:space="preserve">
+    <value>Cette catégorie n'existe plus. Choisissez-en une autre.</value>
+  </data>
+  <data name="Categories_All" xml:space="preserve">
+    <value>Toutes les catégories</value>
+  </data>
+  <data name="Choose_Option" xml:space="preserve">
+    <value>Choisir...</value>
+  </data>
+  <data name="Field_Isbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="Field_Author" xml:space="preserve">
+    <value>Auteur</value>
+  </data>
+  <data name="Field_Category" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="Field_OpeningStock" xml:space="preserve">
+    <value>Stock initial</value>
+  </data>
+  <data name="Field_AvailableCopies" xml:space="preserve">
+    <value>Exemplaires disponibles</value>
+  </data>
+  <data name="Field_TotalCopies" xml:space="preserve">
+    <value>Nombre total d'exemplaires</value>
+  </data>
+  <data name="Action_Search" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Action_Clear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Validation_Isbn" xml:space="preserve">
+    <value>Le champ {0} ne peut contenir que des chiffres, des tirets, des espaces et X.</value>
+  </data>
+  <data name="Validation_Range" xml:space="preserve">
+    <value>Le champ {0} doit être compris entre {1} et {2}.</value>
+  </data>
 </root>
