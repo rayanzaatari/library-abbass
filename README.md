@@ -60,7 +60,7 @@ dotnet ef database update --project src/LibrarySystem.Infrastructure --startup-p
 
 
 
-4\. Set the first staff accounts in user secrets (they are kept on your PC, never in the repo). The Admin is required to manage the system; the Librarian is optional:
+4\. Set the first staff accounts in user secrets (they are kept on your PC, never in the repo). The Admin is required: the app won't start until an Admin exists. The Librarian is optional:
 
 dotnet user-secrets set "Seed:Admin:Email" "admin@library.local" --project src/LibrarySystem.Web
 
