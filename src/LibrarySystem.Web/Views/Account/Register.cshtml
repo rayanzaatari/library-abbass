@@ -1,10 +1,10 @@
 @model LibrarySystem.Web.Models.Account.RegisterViewModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = L["Register_Title"];
 }
 
 <h1>@ViewData["Title"]</h1>
-<p>Create a borrower account to see the catalogue and your loans.</p>
+<p>@L["Register_Intro"]</p>
 
 <div class="row">
     <div class="col-md-5">
@@ -35,7 +35,7 @@
                 <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Register</button>
+            <button type="submit" class="btn btn-primary">@L["Register_Submit"]</button>
         </form>
     </div>
 </div>

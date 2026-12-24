@@ -4,12 +4,14 @@ using LibrarySystem.Web.Models.Account;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
 public class AccountController(
     UserManager<ApplicationUser> userManager,
-    SignInManager<ApplicationUser> signInManager) : Controller
+    SignInManager<ApplicationUser> signInManager,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet]
     [AllowAnonymous]
@@ -74,7 +76,7 @@ public class AccountController(
         var user = await userManager.FindByEmailAsync(model.Email);
         if (user is null || !user.IsActive)
         {
-            ModelState.AddModelError(string.Empty, "Invalid email or password.");
+            ModelState.AddModelError(string.Empty, localizer["Login_Invalid"]);
             return View(model);
         }
 
@@ -92,8 +94,8 @@ public class AccountController(
         }
 
         ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "This account is locked after too many failed attempts. Try again in a few minutes."
-            : "Invalid email or password.");
+            ? localizer["Login_LockedOut"]
+            : localizer["Login_Invalid"]);
         return View(model);
     }
 
