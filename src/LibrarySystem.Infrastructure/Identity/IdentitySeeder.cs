@@ -27,18 +27,28 @@ public static class IdentitySeeder
 
         // The emails and passwords come from configuration (user secrets on a
         // developer machine), never from a file in the repository.
-        await SeedUserAsync(userManager, configuration.GetSection("Seed:Admin"), AppRoles.Admin, logger);
-        await SeedUserAsync(userManager, configuration.GetSection("Seed:Librarian"), AppRoles.Librarian, logger);
+        // The Admin is required: without one, nobody can manage the library.
+        // The Librarian is optional.
+        await SeedUserAsync(userManager, configuration.GetSection("Seed:Admin"), AppRoles.Admin, required: true, logger);
+        await SeedUserAsync(userManager, configuration.GetSection("Seed:Librarian"), AppRoles.Librarian, required: false, logger);
     }
 
     private static async Task SeedUserAsync(
-        UserManager<ApplicationUser> userManager, IConfigurationSection section, string role, ILogger logger)
+        UserManager<ApplicationUser> userManager, IConfigurationSection section, string role, bool required, ILogger logger)
     {
         var email = section["Email"];
         var password = section["Password"];
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
+            // A required role may skip seeding only if the database already
+            // has someone in it (for example, after the first run).
+            if (required && (await userManager.GetUsersInRoleAsync(role)).Count == 0)
+            {
+                throw new InvalidOperationException(
+                    $"No {role} account exists. Set {section.Path}:Email and {section.Path}:Password in user secrets, then start the app again.");
+            }
+
             logger.LogWarning("No {Role} account seeded: set {Section}:Email and {Section}:Password in user secrets.",
                 role, section.Path, section.Path);
             return;
