@@ -143,4 +143,64 @@
   <data name="Validation_PasswordsDoNotMatch" xml:space="preserve">
     <value>كلمتا المرور غير متطابقتين.</value>
   </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>حدث خطأ ما.</value>
+  </data>
+  <data name="Error_Body" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>رقم الطلب:</value>
+  </data>
+  <data name="Error_DevModeHeading" xml:space="preserve">
+    <value>وضع التطوير</value>
+  </data>
+  <data name="Error_DevModeBody" xml:space="preserve">
+    <value>التبديل إلى بيئة التطوير (Development) يعرض معلومات أكثر تفصيلاً عن الخطأ الذي حدث.</value>
+  </data>
+  <data name="Error_DevModeWarning" xml:space="preserve">
+    <value>يجب عدم تفعيل بيئة التطوير في التطبيقات المنشورة، لأنها قد تعرض معلومات حساسة من الاستثناءات للمستخدمين.</value>
+  </data>
+  <data name="Error_DevModeHowTo" xml:space="preserve">
+    <value>للتصحيح محلياً، اضبط متغير البيئة ASPNETCORE_ENVIRONMENT على Development ثم أعد تشغيل التطبيق.</value>
+  </data>
+  <data name="Identity_DefaultError" xml:space="preserve">
+    <value>حدث خطأ غير معروف.</value>
+  </data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve">
+    <value>البريد الإلكتروني '{0}' مستخدم من قبل.</value>
+  </data>
+  <data name="Identity_DuplicateUserName" xml:space="preserve">
+    <value>اسم المستخدم '{0}' مستخدم من قبل.</value>
+  </data>
+  <data name="Identity_InvalidEmail" xml:space="preserve">
+    <value>البريد الإلكتروني '{0}' غير صالح.</value>
+  </data>
+  <data name="Identity_InvalidUserName" xml:space="preserve">
+    <value>اسم المستخدم '{0}' غير صالح. يمكن أن يحتوي على أحرف أو أرقام فقط.</value>
+  </data>
+  <data name="Identity_PasswordMismatch" xml:space="preserve">
+    <value>كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>يجب ألا تقل كلمة المرور عن {0} أحرف.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على {0} أحرف مختلفة على الأقل.</value>
+  </data>
+  <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رمز واحد على الأقل (ليس حرفاً أو رقماً).</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رقم واحد على الأقل ('0'-'9').</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل ('a'-'z').</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل ('A'-'Z').</value>
+  </data>
 </root>

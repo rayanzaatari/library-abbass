@@ -2,6 +2,7 @@ using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using System.Globalization;
 using LibrarySystem.Web;
+using LibrarySystem.Web.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -42,7 +43,9 @@ builder.Services
         options.Lockout.MaxFailedAccessAttempts = 5;
     })
     .AddEntityFrameworkStores<LibraryDbContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    // Identity's own messages (password rules, duplicate email...) come from SharedResource.
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>();
 
 // Where the sign-in cookie sends people who are not signed in or not allowed.
 builder.Services.ConfigureApplicationCookie(options =>
