@@ -1,0 +1,30 @@
+@* Main menu. Hiding a link is only for convenience: the controller behind it
+   must still have [Authorize(Roles = ...)], because anyone can type the URL. *@
+@{
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+    var isStaff = isAdmin || User.IsInRole(AppRoles.Librarian);
+    var isBorrower = User.IsInRole(AppRoles.Borrower);
+}
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">@L["Nav_Privacy"]</a>
+    </li>
+
+    @* The role pages don't exist yet. Add each link here together with its page. *@
+    @if (isBorrower)
+    {
+        @* Borrower links *@
+    }
+    @if (isStaff)
+    {
+        @* Librarian and Admin links *@
+    }
+    @if (isAdmin)
+    {
+        @* Admin-only links *@
+    }
+</ul>
