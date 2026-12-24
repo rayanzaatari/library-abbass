@@ -305,4 +305,76 @@
   <data name="Validation_Range" xml:space="preserve">
     <value>يجب أن تكون قيمة حقل {0} بين {1} و{2}.</value>
   </data>
+  <data name="Users_Title" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="User_CreateLibrarian" xml:space="preserve">
+    <value>إضافة أمين مكتبة</value>
+  </data>
+  <data name="User_ChangeRole" xml:space="preserve">
+    <value>تغيير الدور</value>
+  </data>
+  <data name="User_Deactivate" xml:space="preserve">
+    <value>تعطيل المستخدم</value>
+  </data>
+  <data name="User_DeactivateConfirm" xml:space="preserve">
+    <value>هل تريد حقاً تعطيل هذا المستخدم؟ لن يتمكن من تسجيل الدخول حتى تعيد تفعيله.</value>
+  </data>
+  <data name="User_LibrarianCreated" xml:space="preserve">
+    <value>تمت إضافة أمين المكتبة.</value>
+  </data>
+  <data name="User_RoleChanged" xml:space="preserve">
+    <value>تم تغيير الدور.</value>
+  </data>
+  <data name="User_Deactivated" xml:space="preserve">
+    <value>تم تعطيل المستخدم.</value>
+  </data>
+  <data name="User_Activated" xml:space="preserve">
+    <value>تم تفعيل المستخدم.</value>
+  </data>
+  <data name="User_EmailTaken" xml:space="preserve">
+    <value>يوجد حساب بهذا البريد الإلكتروني بالفعل.</value>
+  </data>
+  <data name="User_RoleInvalid" xml:space="preserve">
+    <value>اختر أحد الأدوار الموجودة في القائمة.</value>
+  </data>
+  <data name="User_CannotChangeOwnRole" xml:space="preserve">
+    <value>لا يمكنك تغيير دورك.</value>
+  </data>
+  <data name="User_CannotDeactivateSelf" xml:space="preserve">
+    <value>لا يمكنك تعطيل حسابك.</value>
+  </data>
+  <data name="User_ChangedByOther" xml:space="preserve">
+    <value>غيّر شخص آخر هذا المستخدم في الوقت نفسه، لذلك لم يُحفظ تغييرك. حاول مرة أخرى.</value>
+  </data>
+  <data name="User_You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="User_StatusActive" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="User_StatusInactive" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="Role_Admin" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="Role_Librarian" xml:space="preserve">
+    <value>أمين مكتبة</value>
+  </data>
+  <data name="Role_Borrower" xml:space="preserve">
+    <value>مستعير</value>
+  </data>
+  <data name="Field_Role" xml:space="preserve">
+    <value>الدور</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Action_Deactivate" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="Action_Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
 </root>

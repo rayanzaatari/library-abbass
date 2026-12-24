@@ -23,6 +23,7 @@
     <ProjectReference Include="..\..\src\LibrarySystem.Application\LibrarySystem.Application.csproj" />
     <ProjectReference Include="..\..\src\LibrarySystem.Domain\LibrarySystem.Domain.csproj" />
     <ProjectReference Include="..\..\src\LibrarySystem.Infrastructure\LibrarySystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\LibrarySystem.Web\LibrarySystem.Web.csproj" />
   </ItemGroup>
 
 </Project>

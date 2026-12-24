@@ -70,7 +70,7 @@ dotnet user-secrets set "Seed:Librarian:Email" "librarian@library.local" --proje
 
 dotnet user-secrets set "Seed:Librarian:Password" "<a strong password>" --project src/LibrarySystem.Web
 
-On startup the app creates the roles (Admin, Librarian, Borrower) and these accounts if they don't exist yet. Passwords need at least 8 characters with an uppercase letter, a lowercase letter, a digit and a symbol. Anyone who registers on the site becomes a Borrower.
+On startup the app creates the roles (Admin, Librarian, Borrower) and these accounts if they don't exist yet. Passwords need at least 8 characters with an uppercase letter, a lowercase letter, a digit and a symbol. Anyone who registers on the site becomes a Borrower. The Admin can add more librarians, change roles and deactivate accounts on the Users page.
 
 
 
@@ -94,7 +94,7 @@ Then open the URL shown in the terminal.
 
 \- \*\*LibrarySystem.Domain\*\*: the entities (Book, Author, Category, Loan, StockMovement) and business rules. It depends on nothing else.
 
-- **LibrarySystem.Application**: the services with the business rules (`AuthorService`, `CategoryService`, `BookService`) and the repository interfaces they need. It contains no EF Core code.
+- **LibrarySystem.Application**: the services with the business rules (`AuthorService`, `CategoryService`, `BookService`, `UserService`) and the repository interfaces they need. It contains no EF Core code.
 
 \- \*\*LibrarySystem.Infrastructure\*\*: database access with EF Core: `LibraryDbContext`, the repositories, the entity configurations and the migrations.
 

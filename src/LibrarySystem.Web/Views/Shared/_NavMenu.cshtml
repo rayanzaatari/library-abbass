@@ -39,5 +39,8 @@
     @if (isAdmin)
     {
         @* Admin-only links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">@L["Users_Title"]</a>
+        </li>
     }
 </ul>

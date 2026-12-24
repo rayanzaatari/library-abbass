@@ -1,0 +1,26 @@
+@model LibrarySystem.Web.Models.Users.ChangeRoleViewModel
+@{
+    ViewData["Title"] = L["User_ChangeRole"];
+}
+
+<h1>@ViewData["Title"]</h1>
+<p><strong>@Model.FullName</strong></p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="ChangeRole" method="post">
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label"></label>
+                <select asp-for="Role" asp-items="Model.Roles" class="form-select"></select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@L["Action_Save"]</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
