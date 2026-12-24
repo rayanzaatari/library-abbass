@@ -14,5 +14,7 @@ public interface IBookRepository
     Task<bool> IsbnExistsAsync(string isbn, int? exceptId = null);
     // Saves the book, and its opening stock (if any) as the first stock movement.
     Task AddAsync(Book book, DateTime nowUtc);
-    Task UpdateAsync(Book book);
+    // rowVersion is the version the user saw when they opened the form. If the row
+    // has changed since then, this throws a DomainException and saves nothing.
+    Task UpdateAsync(Book book, byte[] rowVersion);
 }

@@ -1,4 +1,4 @@
-@model LibrarySystem.Web.Models.Books.BookFormViewModel
+@model LibrarySystem.Web.Models.Books.BookEditViewModel
 @{
     ViewData["Title"] = L["Book_Edit"];
 }
@@ -8,6 +8,8 @@
 <div class="row">
     <div class="col-md-5">
         <form asp-action="Edit" method="post">
+            @* The version of the book this form was opened with. *@
+            <input type="hidden" asp-for="RowVersion" />
             <partial name="_Form" />
 
             <button type="submit" class="btn btn-primary">@L["Action_Save"]</button>

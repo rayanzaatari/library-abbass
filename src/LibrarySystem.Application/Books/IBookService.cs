@@ -7,5 +7,5 @@ public interface IBookService
     Task CreateAsync(string isbn, string title, int authorId, int categoryId, int openingStock);
 
     // Returns false when the book doesn't exist.
-    Task<bool> UpdateAsync(int id, string isbn, string title, int authorId, int categoryId);
+    Task<bool> UpdateAsync(int id, string isbn, string title, int authorId, int categoryId, byte[] rowVersion);
 }

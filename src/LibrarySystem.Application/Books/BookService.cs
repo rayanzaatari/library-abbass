@@ -32,14 +32,15 @@ public class BookService(
         await books.AddAsync(book, clock.GetUtcNow().UtcDateTime);
     }
 
-    public async Task<bool> UpdateAsync(int id, string isbn, string title, int authorId, int categoryId)
+    public async Task<bool> UpdateAsync(
+        int id, string isbn, string title, int authorId, int categoryId, byte[] rowVersion)
     {
         var book = await books.GetByIdAsync(id);
         if (book is null) return false;
 
         book.UpdateDetails(isbn, title, authorId, categoryId);
         await EnsureValidAsync(book, exceptId: id);
-        await books.UpdateAsync(book);
+        await books.UpdateAsync(book, rowVersion);
         return true;
     }
 

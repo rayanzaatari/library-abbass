@@ -80,19 +80,20 @@ public class BooksController(
         var book = await bookService.GetAsync(id);
         if (book is null) return NotFound();
 
-        return await FormAsync(new BookFormViewModel
+        return await FormAsync(new BookEditViewModel
         {
             Isbn = book.Isbn,
             Title = book.Title,
             AuthorId = book.AuthorId,
             CategoryId = book.CategoryId,
+            RowVersion = book.RowVersion,
         });
     }
 
     [HttpPost]
     [Authorize(Roles = AppRoles.Staff)]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, BookFormViewModel model)
+    public async Task<IActionResult> Edit(int id, BookEditViewModel model)
     {
         if (!ModelState.IsValid)
         {
@@ -103,7 +104,7 @@ public class BooksController(
         try
         {
             found = await bookService.UpdateAsync(
-                id, model.Isbn, model.Title, model.AuthorId!.Value, model.CategoryId!.Value);
+                id, model.Isbn, model.Title, model.AuthorId!.Value, model.CategoryId!.Value, model.RowVersion);
         }
         catch (DomainException ex)
         {

@@ -1,6 +1,8 @@
 using System.Linq.Expressions;
 using LibrarySystem.Application.Books;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibrarySystem.Infrastructure.Persistence.Repositories;
@@ -12,7 +14,8 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         b.Id, b.Isbn, b.Title,
         b.AuthorId, b.Author!.Name,
         b.CategoryId, b.Category!.Name,
-        b.TotalCopies, b.AvailableCopies);
+        b.TotalCopies, b.AvailableCopies,
+        b.RowVersion);
 
     public async Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId)
     {
@@ -53,7 +56,7 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         await using var transaction = await context.Database.BeginTransactionAsync();
 
         context.Books.Add(book);
-        await context.SaveChangesAsync();
+        await SaveBookAsync();
 
         if (book.TotalCopies > 0)
         {
@@ -65,9 +68,36 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         await transaction.CommitAsync();
     }
 
-    public async Task UpdateAsync(Book book)
+    public async Task UpdateAsync(Book book, byte[] rowVersion)
     {
         context.Books.Update(book);
-        await context.SaveChangesAsync();
+        // EF Core adds "WHERE RowVersion = <original value>" to the UPDATE. Use the
+        // version from the form, not the one read a moment ago, to notice a change
+        // that was made while the form was open.
+        context.Entry(book).Property(b => b.RowVersion).OriginalValue = rowVersion;
+        await SaveBookAsync();
     }
+
+    // Turns the two database errors a user can cause into messages they can read.
+    private async Task SaveBookAsync()
+    {
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw new DomainException("Book_ChangedByOther");
+        }
+        // BookService already checks the ISBN, but two people can pass that check at
+        // the same moment. The unique index on Isbn then refuses the second one.
+        catch (DbUpdateException ex) when (IsDuplicateKey(ex))
+        {
+            throw new DomainException("Book_IsbnTaken");
+        }
+    }
+
+    // 2601 and 2627 are SQL Server's error numbers for a duplicate value.
+    private static bool IsDuplicateKey(DbUpdateException ex) =>
+        ex.InnerException is SqlException { Number: 2601 or 2627 };
 }

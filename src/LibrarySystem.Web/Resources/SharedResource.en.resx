@@ -254,6 +254,9 @@
   <data name="Book_Updated" xml:space="preserve">
     <value>The book was updated.</value>
   </data>
+  <data name="Book_ChangedByOther" xml:space="preserve">
+    <value>Someone else changed this book after you opened this page, so your changes were not saved. Go back to the list and open the book again to see the latest details.</value>
+  </data>
   <data name="Book_IsbnTaken" xml:space="preserve">
     <value>A book with this ISBN already exists.</value>
   </data>

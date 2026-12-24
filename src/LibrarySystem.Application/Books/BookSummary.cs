@@ -10,4 +10,5 @@ public record BookSummary(
     int CategoryId,
     string CategoryName,
     int TotalCopies,
-    int AvailableCopies);
+    int AvailableCopies,
+    byte[] RowVersion);

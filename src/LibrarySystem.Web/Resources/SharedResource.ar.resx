@@ -254,6 +254,9 @@
   <data name="Book_Updated" xml:space="preserve">
     <value>تم تعديل الكتاب.</value>
   </data>
+  <data name="Book_ChangedByOther" xml:space="preserve">
+    <value>قام شخص آخر بتعديل هذا الكتاب بعد أن فتحت هذه الصفحة، لذلك لم تُحفظ تعديلاتك. ارجع إلى القائمة وافتح الكتاب من جديد لرؤية أحدث البيانات.</value>
+  </data>
   <data name="Book_IsbnTaken" xml:space="preserve">
     <value>يوجد كتاب بهذا الرقم الدولي (ISBN) بالفعل.</value>
   </data>
