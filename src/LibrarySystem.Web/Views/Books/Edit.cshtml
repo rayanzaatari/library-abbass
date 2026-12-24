@@ -1,0 +1,23 @@
+@model LibrarySystem.Web.Models.Books.BookEditViewModel
+@{
+    ViewData["Title"] = L["Book_Edit"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Edit" method="post">
+            @* The version of the book this form was opened with. *@
+            <input type="hidden" asp-for="RowVersion" />
+            <partial name="_Form" />
+
+            <button type="submit" class="btn btn-primary">@L["Action_Save"]</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

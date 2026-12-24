@@ -230,6 +230,81 @@
   <data name="Action_Back" xml:space="preserve">
     <value>Back to the list</value>
   </data>
+  <data name="Books_Title" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Books_Empty" xml:space="preserve">
+    <value>There are no books yet.</value>
+  </data>
+  <data name="Books_NoMatch" xml:space="preserve">
+    <value>No books match your search.</value>
+  </data>
+  <data name="Book_SearchLabel" xml:space="preserve">
+    <value>Title, author or ISBN</value>
+  </data>
+  <data name="Book_Create" xml:space="preserve">
+    <value>Add book</value>
+  </data>
+  <data name="Book_Edit" xml:space="preserve">
+    <value>Edit book</value>
+  </data>
+  <data name="Book_Created" xml:space="preserve">
+    <value>The book was added.</value>
+  </data>
+  <data name="Book_Updated" xml:space="preserve">
+    <value>The book was updated.</value>
+  </data>
+  <data name="Book_ChangedByOther" xml:space="preserve">
+    <value>Someone else changed this book after you opened this page, so your changes were not saved. Go back to the list and open the book again to see the latest details.</value>
+  </data>
+  <data name="Book_IsbnTaken" xml:space="preserve">
+    <value>A book with this ISBN already exists.</value>
+  </data>
+  <data name="Book_AuthorNotFound" xml:space="preserve">
+    <value>This author no longer exists. Choose another one.</value>
+  </data>
+  <data name="Book_CategoryNotFound" xml:space="preserve">
+    <value>This category no longer exists. Choose another one.</value>
+  </data>
+  <data name="Categories_All" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="Choose_Option" xml:space="preserve">
+    <value>Choose...</value>
+  </data>
+  <data name="Field_Isbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Field_Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Field_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Field_OpeningStock" xml:space="preserve">
+    <value>Opening stock</value>
+  </data>
+  <data name="Field_AvailableCopies" xml:space="preserve">
+    <value>Available copies</value>
+  </data>
+  <data name="Field_TotalCopies" xml:space="preserve">
+    <value>Total copies</value>
+  </data>
+  <data name="Action_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Action_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Validation_Isbn" xml:space="preserve">
+    <value>The {0} field can only contain digits, hyphens, spaces and X.</value>
+  </data>
+  <data name="Validation_Range" xml:space="preserve">
+    <value>The {0} field must be between {1} and {2}.</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Error</value>
   </data>
