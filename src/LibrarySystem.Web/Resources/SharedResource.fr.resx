@@ -230,4 +230,64 @@
   <data name="Action_Back" xml:space="preserve">
     <value>Retour à la liste</value>
   </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Une erreur s'est produite.</value>
+  </data>
+  <data name="Error_Body" xml:space="preserve">
+    <value>Une erreur s'est produite lors du traitement de votre demande.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>ID de la demande :</value>
+  </data>
+  <data name="Error_DevModeHeading" xml:space="preserve">
+    <value>Mode développement</value>
+  </data>
+  <data name="Error_DevModeBody" xml:space="preserve">
+    <value>Passer à l'environnement Development affichera des informations plus détaillées sur l'erreur.</value>
+  </data>
+  <data name="Error_DevModeWarning" xml:space="preserve">
+    <value>L'environnement Development ne doit pas être activé pour les applications déployées. Il peut montrer des informations sensibles issues des exceptions aux utilisateurs.</value>
+  </data>
+  <data name="Error_DevModeHowTo" xml:space="preserve">
+    <value>Pour déboguer en local, définissez la variable d'environnement ASPNETCORE_ENVIRONMENT sur Development et redémarrez l'application.</value>
+  </data>
+  <data name="Identity_DefaultError" xml:space="preserve">
+    <value>Une erreur inconnue s'est produite.</value>
+  </data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve">
+    <value>L'adresse e-mail '{0}' est déjà utilisée.</value>
+  </data>
+  <data name="Identity_DuplicateUserName" xml:space="preserve">
+    <value>Le nom d'utilisateur '{0}' est déjà utilisé.</value>
+  </data>
+  <data name="Identity_InvalidEmail" xml:space="preserve">
+    <value>L'adresse e-mail '{0}' n'est pas valide.</value>
+  </data>
+  <data name="Identity_InvalidUserName" xml:space="preserve">
+    <value>Le nom d'utilisateur '{0}' n'est pas valide. Il ne peut contenir que des lettres ou des chiffres.</value>
+  </data>
+  <data name="Identity_PasswordMismatch" xml:space="preserve">
+    <value>Mot de passe incorrect.</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins {0} caractères.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins {0} caractères différents.</value>
+  </data>
+  <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins un caractère non alphanumérique.</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins un chiffre ('0'-'9').</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins une lettre minuscule ('a'-'z').</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins une lettre majuscule ('A'-'Z').</value>
+  </data>
 </root>
