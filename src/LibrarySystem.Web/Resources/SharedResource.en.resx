@@ -305,6 +305,78 @@
   <data name="Validation_Range" xml:space="preserve">
     <value>The {0} field must be between {1} and {2}.</value>
   </data>
+  <data name="Users_Title" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="User_CreateLibrarian" xml:space="preserve">
+    <value>Add librarian</value>
+  </data>
+  <data name="User_ChangeRole" xml:space="preserve">
+    <value>Change role</value>
+  </data>
+  <data name="User_Deactivate" xml:space="preserve">
+    <value>Deactivate user</value>
+  </data>
+  <data name="User_DeactivateConfirm" xml:space="preserve">
+    <value>Do you really want to deactivate this user? They won't be able to sign in until you activate them again.</value>
+  </data>
+  <data name="User_LibrarianCreated" xml:space="preserve">
+    <value>The librarian was added.</value>
+  </data>
+  <data name="User_RoleChanged" xml:space="preserve">
+    <value>The role was changed.</value>
+  </data>
+  <data name="User_Deactivated" xml:space="preserve">
+    <value>The user was deactivated.</value>
+  </data>
+  <data name="User_Activated" xml:space="preserve">
+    <value>The user was activated.</value>
+  </data>
+  <data name="User_EmailTaken" xml:space="preserve">
+    <value>An account with this email already exists.</value>
+  </data>
+  <data name="User_RoleInvalid" xml:space="preserve">
+    <value>Choose one of the roles in the list.</value>
+  </data>
+  <data name="User_CannotChangeOwnRole" xml:space="preserve">
+    <value>You can't change your own role.</value>
+  </data>
+  <data name="User_CannotDeactivateSelf" xml:space="preserve">
+    <value>You can't deactivate your own account.</value>
+  </data>
+  <data name="User_ChangedByOther" xml:space="preserve">
+    <value>Someone else changed this user at the same time, so your change was not saved. Try again.</value>
+  </data>
+  <data name="User_You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="User_StatusActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="User_StatusInactive" xml:space="preserve">
+    <value>Deactivated</value>
+  </data>
+  <data name="Role_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Role_Librarian" xml:space="preserve">
+    <value>Librarian</value>
+  </data>
+  <data name="Role_Borrower" xml:space="preserve">
+    <value>Borrower</value>
+  </data>
+  <data name="Field_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Field_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Action_Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Action_Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Error</value>
   </data>

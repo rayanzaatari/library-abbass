@@ -2,7 +2,6 @@ using System.Linq.Expressions;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibrarySystem.Infrastructure.Persistence.Repositories;
@@ -91,13 +90,9 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         }
         // BookService already checks the ISBN, but two people can pass that check at
         // the same moment. The unique index on Isbn then refuses the second one.
-        catch (DbUpdateException ex) when (IsDuplicateKey(ex))
+        catch (DbUpdateException ex) when (ex.IsDuplicateKey())
         {
             throw new DomainException("Book_IsbnTaken");
         }
     }
-
-    // 2601 and 2627 are SQL Server's error numbers for a duplicate value.
-    private static bool IsDuplicateKey(DbUpdateException ex) =>
-        ex.InnerException is SqlException { Number: 2601 or 2627 };
 }

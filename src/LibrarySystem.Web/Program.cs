@@ -1,6 +1,7 @@
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Application.Users;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using LibrarySystem.Infrastructure.Persistence.Repositories;
@@ -45,6 +46,8 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
 // The clock. Asking for it instead of using DateTime.UtcNow lets tests set the time.
 builder.Services.AddSingleton(TimeProvider.System);
 
@@ -68,6 +71,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+// Someone who is already signed in keeps their cookie when an Admin deactivates them
+// or changes their role. This is how often the cookie is checked against the
+// database, so the change reaches them within a minute (the default is 30 minutes).
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.FromMinutes(1));
 
 var app = builder.Build();
 

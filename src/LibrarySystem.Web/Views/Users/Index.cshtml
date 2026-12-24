@@ -1,0 +1,68 @@
+@model IReadOnlyList<LibrarySystem.Web.Models.Users.UserViewModel>
+@{
+    ViewData["Title"] = L["Users_Title"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@L["User_CreateLibrarian"]</a>
+</div>
+
+<partial name="_StatusMessages" />
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">@L["Field_FullName"]</th>
+                <th scope="col">@L["Field_Email"]</th>
+                <th scope="col">@L["Field_Role"]</th>
+                <th scope="col">@L["Field_Status"]</th>
+                <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>
+                        @user.FullName
+                        @if (user.IsCurrentUser)
+                        {
+                            <span class="badge text-bg-primary">@L["User_You"]</span>
+                        }
+                    </td>
+                    <td><bdi>@user.Email</bdi></td>
+                    <td>@(user.Role == "" ? "-" : L[$"Role_{user.Role}"].Value)</td>
+                    <td>
+                        @if (user.IsActive)
+                        {
+                            <span class="badge text-bg-success">@L["User_StatusActive"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">@L["User_StatusInactive"]</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @* Hiding the buttons is only for convenience. UserService checks the rule again. *@
+                        @if (!user.IsCurrentUser)
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="ChangeRole" asp-route-id="@user.Id">@L["User_ChangeRole"]</a>
+                            @if (user.IsActive)
+                            {
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Deactivate" asp-route-id="@user.Id">@L["Action_Deactivate"]</a>
+                            }
+                            else
+                            {
+                                <form asp-action="Activate" asp-route-id="@user.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">@L["Action_Activate"]</button>
+                                </form>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
