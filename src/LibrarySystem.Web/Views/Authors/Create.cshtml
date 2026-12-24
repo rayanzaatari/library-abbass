@@ -1,0 +1,18 @@
+@model LibrarySystem.Web.Models.Authors.AuthorFormViewModel
+@{
+    ViewData["Title"] = L["Author_Create"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <partial name="_Form" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

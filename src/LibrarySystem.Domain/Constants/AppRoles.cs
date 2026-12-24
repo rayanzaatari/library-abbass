@@ -8,5 +8,8 @@ public static class AppRoles
     public const string Librarian = "Librarian";
     public const string Borrower = "Borrower";
 
+    // For [Authorize(Roles = ...)]: a comma means "Admin or Librarian".
+    public const string Staff = Admin + "," + Librarian;
+
     public static readonly string[] All = [Admin, Librarian, Borrower];
 }

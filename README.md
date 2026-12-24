@@ -94,9 +94,9 @@ Then open the URL shown in the terminal.
 
 \- \*\*LibrarySystem.Domain\*\*: the entities (Book, Author, Category, Loan, StockMovement) and business rules. It depends on nothing else.
 
-- **LibrarySystem.Application**: reserved for the use cases and service interfaces (empty for now; filled in later weeks).
+- **LibrarySystem.Application**: the services with the business rules (`AuthorService`, `CategoryService`) and the repository interfaces they need. It contains no EF Core code.
 
-\- \*\*LibrarySystem.Infrastructure\*\*: database access with EF Core: `LibraryDbContext`, the entity configurations and the migrations.
+\- \*\*LibrarySystem.Infrastructure\*\*: database access with EF Core: `LibraryDbContext`, the repositories, the entity configurations and the migrations.
 
 \- \*\*LibrarySystem.Web\*\*: the ASP.NET Core MVC app (controllers, views, `Program.cs`, `appsettings.json`). This is the startup project.
 

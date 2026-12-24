@@ -1,0 +1,43 @@
+@model IReadOnlyList<LibrarySystem.Web.Models.Authors.AuthorViewModel>
+@{
+    ViewData["Title"] = L["Authors_Title"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@L["Author_Create"]</a>
+</div>
+
+<partial name="_StatusMessages" />
+
+@if (Model.Count == 0)
+{
+    <p>@L["Authors_Empty"]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Name"]</th>
+                    <th scope="col">@L["Field_BookCount"]</th>
+                    <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var author in Model)
+                {
+                    <tr>
+                        <td>@author.Name</td>
+                        <td>@author.BookCount</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@author.Id">@L["Action_Edit"]</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@author.Id">@L["Action_Delete"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

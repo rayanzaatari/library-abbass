@@ -14,7 +14,7 @@
         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">@L["Nav_Privacy"]</a>
     </li>
 
-    @* The role pages don't exist yet. Add each link here together with its page. *@
+    @* Add each role's link here together with its page. *@
     @if (isBorrower)
     {
         @* Borrower links *@
@@ -22,6 +22,12 @@
     @if (isStaff)
     {
         @* Librarian and Admin links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Authors" asp-action="Index">@L["Authors_Title"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">@L["Categories_Title"]</a>
+        </li>
     }
     @if (isAdmin)
     {
