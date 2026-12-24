@@ -437,4 +437,16 @@
   <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
     <value>Le mot de passe doit contenir au moins une lettre majuscule ('A'-'Z').</value>
   </data>
+  <data name="Author_NameRequired" xml:space="preserve">
+    <value>Saisissez le nom de l'auteur.</value>
+  </data>
+  <data name="Category_NameRequired" xml:space="preserve">
+    <value>Saisissez le nom de la catégorie.</value>
+  </data>
+  <data name="Book_IsbnRequired" xml:space="preserve">
+    <value>Saisissez l'ISBN du livre.</value>
+  </data>
+  <data name="Book_TitleRequired" xml:space="preserve">
+    <value>Saisissez le titre du livre.</value>
+  </data>
 </root>

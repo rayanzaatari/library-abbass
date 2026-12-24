@@ -32,7 +32,15 @@ public class AuthorsController(
             return View(model);
         }
 
-        await authorService.CreateAsync(model.Name);
+        try
+        {
+            await authorService.CreateAsync(model.Name);
+        }
+        catch (DomainException ex)
+        {
+            ModelState.AddModelError(nameof(model.Name), localizer[ex.Code]);
+            return View(model);
+        }
 
         TempData["Success"] = localizer["Author_Created"].Value;
         return RedirectToAction(nameof(Index));
@@ -56,7 +64,16 @@ public class AuthorsController(
             return View(model);
         }
 
-        var found = await authorService.RenameAsync(id, model.Name);
+        bool found;
+        try
+        {
+            found = await authorService.RenameAsync(id, model.Name);
+        }
+        catch (DomainException ex)
+        {
+            ModelState.AddModelError(nameof(model.Name), localizer[ex.Code]);
+            return View(model);
+        }
         if (!found) return NotFound();
 
         TempData["Success"] = localizer["Author_Updated"].Value;

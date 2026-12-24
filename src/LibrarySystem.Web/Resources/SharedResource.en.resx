@@ -437,4 +437,16 @@
   <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
     <value>Passwords must have at least one uppercase letter ('A'-'Z').</value>
   </data>
+  <data name="Author_NameRequired" xml:space="preserve">
+    <value>Enter the author's name.</value>
+  </data>
+  <data name="Category_NameRequired" xml:space="preserve">
+    <value>Enter the category's name.</value>
+  </data>
+  <data name="Book_IsbnRequired" xml:space="preserve">
+    <value>Enter the book's ISBN.</value>
+  </data>
+  <data name="Book_TitleRequired" xml:space="preserve">
+    <value>Enter the book's title.</value>
+  </data>
 </root>

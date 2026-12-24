@@ -437,4 +437,16 @@
   <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
     <value>يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل ('A'-'Z').</value>
   </data>
+  <data name="Author_NameRequired" xml:space="preserve">
+    <value>أدخل اسم المؤلف.</value>
+  </data>
+  <data name="Category_NameRequired" xml:space="preserve">
+    <value>أدخل اسم الفئة.</value>
+  </data>
+  <data name="Book_IsbnRequired" xml:space="preserve">
+    <value>أدخل الرقم الدولي (ISBN) للكتاب.</value>
+  </data>
+  <data name="Book_TitleRequired" xml:space="preserve">
+    <value>أدخل عنوان الكتاب.</value>
+  </data>
 </root>

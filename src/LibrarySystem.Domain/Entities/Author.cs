@@ -1,4 +1,6 @@
 
+using LibrarySystem.Domain.Common;
+
 namespace LibrarySystem.Domain.Entities;
 
 public class Author
@@ -7,7 +9,7 @@ public class Author
 	private Author() { }
 	public Author(string name)
 	{
-		ArgumentException.ThrowIfNullOrWhiteSpace(name);
+		if (string.IsNullOrWhiteSpace(name)) throw new DomainException("Author_NameRequired");
 		Name = name.Trim();
 	}
 
@@ -16,7 +18,7 @@ public class Author
 
 	public void Rename(string name)
 	{
-		ArgumentException.ThrowIfNullOrWhiteSpace(name);
+		if (string.IsNullOrWhiteSpace(name)) throw new DomainException("Author_NameRequired");
 		Name = name.Trim();
 	}
 

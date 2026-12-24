@@ -138,7 +138,8 @@ public class BooksController(
     {
         var field = ex.Code switch
         {
-            "Book_IsbnTaken" => nameof(BookFormViewModel.Isbn),
+            "Book_IsbnTaken" or "Book_IsbnRequired" => nameof(BookFormViewModel.Isbn),
+            "Book_TitleRequired" => nameof(BookFormViewModel.Title),
             "Book_AuthorNotFound" => nameof(BookFormViewModel.AuthorId),
             "Book_CategoryNotFound" => nameof(BookFormViewModel.CategoryId),
             _ => string.Empty,
