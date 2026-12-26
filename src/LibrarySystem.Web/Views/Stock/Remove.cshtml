@@ -1,0 +1,21 @@
+@model LibrarySystem.Web.Models.Stock.StockChangeViewModel
+@{
+    ViewData["Title"] = L["Stock_Remove"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Remove" asp-route-id="@Context.GetRouteValue("id")" method="post">
+            <partial name="_Form" />
+
+            <button type="submit" class="btn btn-danger">@L["Stock_Remove"]</button>
+            <a class="btn btn-outline-secondary" asp-controller="Books" asp-action="Details" asp-route-id="@Context.GetRouteValue("id")">@L["Action_Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

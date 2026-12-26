@@ -305,6 +305,60 @@
   <data name="Validation_Range" xml:space="preserve">
     <value>Le champ {0} doit être compris entre {1} et {2}.</value>
   </data>
+  <data name="Stock_Add" xml:space="preserve">
+    <value>Ajouter des exemplaires</value>
+  </data>
+  <data name="Stock_Remove" xml:space="preserve">
+    <value>Retirer des exemplaires</value>
+  </data>
+  <data name="Stock_Added" xml:space="preserve">
+    <value>Les exemplaires ont été ajoutés.</value>
+  </data>
+  <data name="Stock_Removed" xml:space="preserve">
+    <value>Les exemplaires ont été retirés.</value>
+  </data>
+  <data name="Stock_History" xml:space="preserve">
+    <value>Historique du stock</value>
+  </data>
+  <data name="Stock_NoMovements" xml:space="preserve">
+    <value>Il n'y a pas encore de mouvement de stock.</value>
+  </data>
+  <data name="Stock_NotEnoughAvailable" xml:space="preserve">
+    <value>Vous ne pouvez pas retirer plus d'exemplaires qu'il n'y en a de disponibles. Les exemplaires prêtés doivent d'abord être rendus.</value>
+  </data>
+  <data name="Stock_QuantityMustBePositive" xml:space="preserve">
+    <value>La quantité doit être d'au moins 1.</value>
+  </data>
+  <data name="Stock_ReasonInvalid" xml:space="preserve">
+    <value>Choisissez une des raisons de la liste.</value>
+  </data>
+  <data name="StockReason_OpeningStock" xml:space="preserve">
+    <value>Stock initial</value>
+  </data>
+  <data name="StockReason_Purchased" xml:space="preserve">
+    <value>Achat</value>
+  </data>
+  <data name="StockReason_Donated" xml:space="preserve">
+    <value>Don</value>
+  </data>
+  <data name="StockReason_Damaged" xml:space="preserve">
+    <value>Endommagé</value>
+  </data>
+  <data name="StockReason_Lost" xml:space="preserve">
+    <value>Perdu</value>
+  </data>
+  <data name="Field_Quantity" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Field_Reason" xml:space="preserve">
+    <value>Raison</value>
+  </data>
+  <data name="Field_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Field_Change" xml:space="preserve">
+    <value>Mouvement</value>
+  </data>
   <data name="Users_Title" xml:space="preserve">
     <value>Utilisateurs</value>
   </data>
