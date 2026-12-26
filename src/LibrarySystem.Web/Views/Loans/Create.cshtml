@@ -1,0 +1,39 @@
+@model LibrarySystem.Web.Models.Loans.LoanCreateViewModel
+@{
+    ViewData["Title"] = L["Loan_Create"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<partial name="_StatusMessages" />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="BorrowerId" class="form-label"></label>
+                <select asp-for="BorrowerId" asp-items="Model.Borrowers" class="form-select">
+                    <option value="">@L["Choose_Option"]</option>
+                </select>
+                <span asp-validation-for="BorrowerId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BookId" class="form-label"></label>
+                <select asp-for="BookId" asp-items="Model.Books" class="form-select">
+                    <option value="">@L["Choose_Option"]</option>
+                </select>
+                <span asp-validation-for="BookId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@L["Loan_Create"]</button>
+            <a class="btn btn-outline-secondary" asp-controller="Books" asp-action="Index">@L["Action_Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

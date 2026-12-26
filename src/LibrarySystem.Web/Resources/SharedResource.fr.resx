@@ -266,6 +266,45 @@
   <data name="Book_CategoryNotFound" xml:space="preserve">
     <value>Cette catégorie n'existe plus. Choisissez-en une autre.</value>
   </data>
+  <data name="Loan_Create" xml:space="preserve">
+    <value>Prêter un livre</value>
+  </data>
+  <data name="Loan_BookOption" xml:space="preserve">
+    <value>{0} (disponibles : {1})</value>
+  </data>
+  <data name="Loan_Issued" xml:space="preserve">
+    <value>Le prêt a été enregistré. Le livre est à rendre le {0}.</value>
+  </data>
+  <data name="Loan_NoCopies" xml:space="preserve">
+    <value>Aucun exemplaire de ce livre n'est disponible.</value>
+  </data>
+  <data name="Loan_LimitReached" xml:space="preserve">
+    <value>Cet emprunteur a déjà 3 prêts en cours, ce qui est le maximum.</value>
+  </data>
+  <data name="Loan_AlreadyBorrowed" xml:space="preserve">
+    <value>Cet emprunteur a déjà ce livre et ne l'a pas encore rendu.</value>
+  </data>
+  <data name="Loan_BorrowerNotFound" xml:space="preserve">
+    <value>Cet emprunteur n'existe pas ou ne peut plus emprunter. Choisissez-en un autre.</value>
+  </data>
+  <data name="Loan_BookNotFound" xml:space="preserve">
+    <value>Ce livre n'existe plus. Choisissez-en un autre.</value>
+  </data>
+  <data name="Loan_BookChanged" xml:space="preserve">
+    <value>Quelqu'un d'autre a modifié ce livre au même moment, le prêt n'a donc pas été enregistré. Réessayez.</value>
+  </data>
+  <data name="Loan_BorrowerRequired" xml:space="preserve">
+    <value>Choisissez un emprunteur.</value>
+  </data>
+  <data name="Loan_DaysMustBePositive" xml:space="preserve">
+    <value>Le prêt doit durer au moins un jour.</value>
+  </data>
+  <data name="Field_Borrower" xml:space="preserve">
+    <value>Emprunteur</value>
+  </data>
+  <data name="Field_Book" xml:space="preserve">
+    <value>Livre</value>
+  </data>
   <data name="Categories_All" xml:space="preserve">
     <value>Toutes les catégories</value>
   </data>

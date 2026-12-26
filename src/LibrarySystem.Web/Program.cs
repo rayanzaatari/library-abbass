@@ -1,6 +1,7 @@
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Application.Loans;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
@@ -48,6 +49,8 @@ builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+builder.Services.AddScoped<ILoanService, LoanService>();
 // The clock. Asking for it instead of using DateTime.UtcNow lets tests set the time.
 builder.Services.AddSingleton(TimeProvider.System);
 
