@@ -126,6 +126,27 @@ public sealed class LoanServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task A_book_changed_by_someone_else_meanwhile_is_refused()
+    {
+        var repository = new LoanRepository(_context);
+        var book = await _context.Books.SingleAsync(b => b.Id == _bookIds[0]);
+        using (var other = _database.CreateContext())
+        {
+            await other.Books.Where(b => b.Id == book.Id)
+                .ExecuteUpdateAsync(set => set.SetProperty(b => b.RowVersion, new byte[] { 1 }));
+        }
+
+        book.CheckOut();
+        var loan = new Loan(book.Id, _borrowerId, Now.UtcDateTime, LoanService.LoanDays);
+        var error = await Assert.ThrowsAsync<DomainException>(() => repository.AddAsync(loan, book));
+
+        Assert.Equal("Loan_BookChanged", error.Code);
+        using var saved = _database.CreateContext();
+        Assert.Empty(await saved.Loans.ToListAsync());
+        await AssertStockAsync(book.Id, total: 2, available: 2);
+    }
+
+    [Fact]
     public async Task A_missing_book_is_refused() =>
         await AssertRefusedAsync("Loan_BookNotFound", 999, _borrowerId, loansBefore: 0);
 
