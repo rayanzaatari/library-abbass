@@ -299,6 +299,42 @@
   <data name="Loan_DaysMustBePositive" xml:space="preserve">
     <value>يجب ألا تقل مدة الإعارة عن يوم واحد.</value>
   </data>
+  <data name="Loans_Title" xml:space="preserve">
+    <value>الإعارات الحالية</value>
+  </data>
+  <data name="Loans_OverdueTitle" xml:space="preserve">
+    <value>الإعارات المتأخرة</value>
+  </data>
+  <data name="Loans_Empty" xml:space="preserve">
+    <value>لا توجد كتب معارة حالياً.</value>
+  </data>
+  <data name="Loans_NoneOverdue" xml:space="preserve">
+    <value>لا توجد إعارات متأخرة.</value>
+  </data>
+  <data name="Loan_Overdue" xml:space="preserve">
+    <value>متأخر</value>
+  </data>
+  <data name="Loan_Return" xml:space="preserve">
+    <value>إرجاع</value>
+  </data>
+  <data name="Loan_Returned" xml:space="preserve">
+    <value>تم إرجاع الكتاب.</value>
+  </data>
+  <data name="Loan_AlreadyReturned" xml:space="preserve">
+    <value>سبق إرجاع هذه الإعارة.</value>
+  </data>
+  <data name="Loan_NothingToReturn" xml:space="preserve">
+    <value>جميع نسخ هذا الكتاب موجودة في المكتبة.</value>
+  </data>
+  <data name="Loan_ReturnNotSaved" xml:space="preserve">
+    <value>عدّل شخص آخر هذا الكتاب في اللحظة نفسها، فلم يُحفظ الإرجاع. حاول مرة أخرى.</value>
+  </data>
+  <data name="Field_BorrowedOn" xml:space="preserve">
+    <value>تاريخ الإعارة</value>
+  </data>
+  <data name="Field_DueOn" xml:space="preserve">
+    <value>موعد الإرجاع</value>
+  </data>
   <data name="Field_Borrower" xml:space="preserve">
     <value>المستعير</value>
   </data>

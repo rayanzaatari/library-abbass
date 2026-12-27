@@ -1,0 +1,66 @@
+@model LibrarySystem.Web.Models.Loans.LoanListViewModel
+@{
+    ViewData["Title"] = Model.OverdueOnly ? L["Loans_OverdueTitle"] : L["Loans_Title"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@L["Loan_Create"]</a>
+</div>
+
+<partial name="_StatusMessages" />
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.OverdueOnly ? "" : "active")" aria-current="@(Model.OverdueOnly ? null : "page")" href="@Url.Action("Index", "Loans")">@L["Loans_Title"]</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.OverdueOnly ? "active" : "")" aria-current="@(Model.OverdueOnly ? "page" : null)" href="@Url.Action("Index", "Loans", new { overdueOnly = true })">@L["Loans_OverdueTitle"]</a>
+    </li>
+</ul>
+
+@if (Model.Loans.Count == 0)
+{
+    <p>@(Model.OverdueOnly ? L["Loans_NoneOverdue"] : L["Loans_Empty"])</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Book"]</th>
+                    <th scope="col">@L["Field_Borrower"]</th>
+                    <th scope="col">@L["Field_BorrowedOn"]</th>
+                    <th scope="col">@L["Field_DueOn"]</th>
+                    <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loan in Model.Loans)
+                {
+                    <tr>
+                        <td>@loan.BookTitle</td>
+                        <td>
+                            @loan.BorrowerName<br />
+                            <small class="text-muted"><bdi>@loan.BorrowerEmail</bdi></small>
+                        </td>
+                        <td><bdi>@loan.BorrowedAtUtc.ToLocalTime().ToString("d")</bdi></td>
+                        <td>
+                            <bdi>@loan.DueAtUtc.ToLocalTime().ToString("d")</bdi>
+                            @if (loan.IsOverdue)
+                            {
+                                <span class="badge text-bg-danger">@L["Loan_Overdue"]</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <form asp-action="Return" asp-route-id="@loan.Id" asp-route-overdueOnly="@Model.OverdueOnly" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">@L["Loan_Return"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
