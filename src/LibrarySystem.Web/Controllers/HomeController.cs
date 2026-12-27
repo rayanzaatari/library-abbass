@@ -1,10 +1,11 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using LibrarySystem.Web.Models;
 
 namespace LibrarySystem.Web.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ILogger<HomeController> logger) : Controller
 {
     public IActionResult Index()
     {
@@ -19,6 +20,27 @@ public class HomeController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        var failure = HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+        if (failure is not null)
+        {
+            logger.LogError("Request {RequestId} to {Path} failed with {ErrorType}.",
+                RequestId, failure.Path, failure.Error.GetType().Name);
+        }
+
+        return View(new ErrorViewModel { RequestId = RequestId });
     }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Status(int id)
+    {
+        if (id == StatusCodes.Status404NotFound) return View("NotFound");
+
+        var original = HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
+        logger.LogWarning("Request {RequestId} to {Path} ended with status {StatusCode}.",
+            RequestId, original?.OriginalPath, id);
+
+        return View("Error", new ErrorViewModel { RequestId = RequestId });
+    }
+
+    private string RequestId => Activity.Current?.Id ?? HttpContext.TraceIdentifier;
 }

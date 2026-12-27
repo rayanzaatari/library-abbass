@@ -7,6 +7,7 @@ using LibrarySystem.Infrastructure.Persistence;
 using LibrarySystem.Infrastructure.Persistence.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LibrarySystem.Tests.Loans;
 
@@ -18,6 +19,7 @@ public sealed class LoanServiceTests : IDisposable
     private readonly LibraryDbContext _context;
     private readonly LoanService _service;
     private readonly TestClock _clock = new();
+    private readonly TestLogger _logger = new();
     private readonly string _borrowerId;
     private readonly string _otherBorrowerId;
     private readonly string _librarianId;
@@ -127,7 +129,7 @@ public sealed class LoanServiceTests : IDisposable
     [Fact]
     public async Task A_book_changed_by_someone_else_meanwhile_is_refused()
     {
-        var repository = new LoanRepository(_context);
+        var repository = new LoanRepository(_context, _logger);
         var book = await _context.Books.SingleAsync(b => b.Id == _bookIds[0]);
         using (var other = _database.CreateContext())
         {
@@ -143,6 +145,27 @@ public sealed class LoanServiceTests : IDisposable
         using var saved = _database.CreateContext();
         Assert.Empty(await saved.Loans.ToListAsync());
         await AssertStockAsync(book.Id, total: 2, available: 2);
+    }
+
+    [Fact]
+    public async Task The_last_copy_cannot_be_lent_twice_at_the_same_moment()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+        using var otherContext = _database.CreateContext();
+        var staleBook = await otherContext.Books.SingleAsync(b => b.Id == _bookIds[0]);
+        await _service.IssueAsync(_bookIds[0], _otherBorrowerId);
+        await _context.Books.Where(b => b.Id == staleBook.Id)
+            .ExecuteUpdateAsync(set => set.SetProperty(b => b.RowVersion, new byte[] { 1 }));
+
+        staleBook.CheckOut();
+        var loan = new Loan(staleBook.Id, _borrowerId, Now.UtcDateTime, LoanService.LoanDays);
+        var error = await Assert.ThrowsAsync<DomainException>(
+            () => new LoanRepository(otherContext, _logger).AddAsync(loan, staleBook));
+
+        Assert.Equal("Loan_NoCopies", error.Code);
+        Assert.Equal([LogLevel.Warning], _logger.Levels);
+        Assert.Equal(2, await _context.Loans.CountAsync());
+        await AssertStockAsync(_bookIds[0], total: 2, available: 0);
     }
 
     [Fact]
@@ -194,7 +217,7 @@ public sealed class LoanServiceTests : IDisposable
     public async Task A_return_is_refused_when_the_book_changes_at_the_same_moment()
     {
         var issued = await _service.IssueAsync(_bookIds[0], _borrowerId);
-        var repository = new LoanRepository(_context);
+        var repository = new LoanRepository(_context, _logger);
         var loan = (await repository.GetByIdAsync(issued.Id))!;
         using (var other = _database.CreateContext())
         {
@@ -285,7 +308,7 @@ public sealed class LoanServiceTests : IDisposable
     }
 
     private LoanService CreateService(LibraryDbContext context) => new(
-        new LoanRepository(context),
+        new LoanRepository(context, _logger),
         new BookRepository(context),
         new UserRepository(context, userManager: null!),
         _clock);
@@ -312,5 +335,17 @@ public sealed class LoanServiceTests : IDisposable
         public DateTimeOffset Current { get; set; } = Now;
 
         public override DateTimeOffset GetUtcNow() => Current;
+    }
+
+    private class TestLogger : ILogger<LoanRepository>
+    {
+        public List<LogLevel> Levels { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter) => Levels.Add(logLevel);
     }
 }

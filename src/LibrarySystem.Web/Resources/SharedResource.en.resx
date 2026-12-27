@@ -482,6 +482,12 @@
   <data name="Action_Activate" xml:space="preserve">
     <value>Activate</value>
   </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="NotFound_Body" xml:space="preserve">
+    <value>This page doesn't exist, or the item was deleted.</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Error</value>
   </data>
@@ -489,22 +495,10 @@
     <value>Something went wrong.</value>
   </data>
   <data name="Error_Body" xml:space="preserve">
-    <value>An error occurred while processing your request.</value>
+    <value>We couldn't complete your request. Try again, and if it keeps happening, give the request ID below to the library staff.</value>
   </data>
   <data name="Error_RequestId" xml:space="preserve">
     <value>Request ID:</value>
-  </data>
-  <data name="Error_DevModeHeading" xml:space="preserve">
-    <value>Development mode</value>
-  </data>
-  <data name="Error_DevModeBody" xml:space="preserve">
-    <value>Switching to the Development environment will display more detailed information about the error that occurred.</value>
-  </data>
-  <data name="Error_DevModeWarning" xml:space="preserve">
-    <value>The Development environment shouldn't be enabled for deployed applications. It can show sensitive information from exceptions to end users.</value>
-  </data>
-  <data name="Error_DevModeHowTo" xml:space="preserve">
-    <value>For local debugging, set the ASPNETCORE_ENVIRONMENT environment variable to Development and restart the app.</value>
   </data>
   <data name="Identity_DefaultError" xml:space="preserve">
     <value>An unknown error has occurred.</value>
