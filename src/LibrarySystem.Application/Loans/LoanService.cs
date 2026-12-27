@@ -21,6 +21,9 @@ public class LoanService(
     public Task<IReadOnlyList<LoanSummary>> GetActiveAsync(bool overdueOnly) =>
         loans.GetActiveAsync(clock.GetUtcNow().UtcDateTime, overdueOnly);
 
+    public Task<IReadOnlyList<BorrowerLoanSummary>> GetForBorrowerAsync(string borrowerId) =>
+        loans.GetForBorrowerAsync(borrowerId, clock.GetUtcNow().UtcDateTime);
+
     public async Task<Loan> IssueAsync(int bookId, string borrowerId)
     {
         var borrower = await users.GetAsync(borrowerId);

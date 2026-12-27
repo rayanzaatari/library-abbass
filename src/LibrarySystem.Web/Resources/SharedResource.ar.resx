@@ -329,6 +329,36 @@
   <data name="Loan_ReturnNotSaved" xml:space="preserve">
     <value>عدّل شخص آخر هذا الكتاب في اللحظة نفسها، فلم يُحفظ الإرجاع. حاول مرة أخرى.</value>
   </data>
+  <data name="MyLoans_Title" xml:space="preserve">
+    <value>إعاراتي</value>
+  </data>
+  <data name="MyLoans_Current" xml:space="preserve">
+    <value>الحالية</value>
+  </data>
+  <data name="MyLoans_Past" xml:space="preserve">
+    <value>السابقة</value>
+  </data>
+  <data name="MyLoans_NoCurrent" xml:space="preserve">
+    <value>ليس لديك كتب مستعارة حاليًا.</value>
+  </data>
+  <data name="MyLoans_NoPast" xml:space="preserve">
+    <value>لم تُرجع أي كتاب بعد.</value>
+  </data>
+  <data name="Field_ReturnedOn" xml:space="preserve">
+    <value>تاريخ الإرجاع</value>
+  </data>
+  <data name="Field_Availability" xml:space="preserve">
+    <value>التوفر</value>
+  </data>
+  <data name="Book_Available" xml:space="preserve">
+    <value>متاح</value>
+  </data>
+  <data name="Book_NotAvailable" xml:space="preserve">
+    <value>غير متاح</value>
+  </data>
+  <data name="Book_CopiesCount" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
   <data name="Field_BorrowedOn" xml:space="preserve">
     <value>تاريخ الإعارة</value>
   </data>

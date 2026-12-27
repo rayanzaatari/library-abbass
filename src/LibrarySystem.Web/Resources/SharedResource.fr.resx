@@ -329,6 +329,36 @@
   <data name="Loan_ReturnNotSaved" xml:space="preserve">
     <value>Quelqu'un d'autre a modifié ce livre au même moment, le retour n'a donc pas été enregistré. Réessayez.</value>
   </data>
+  <data name="MyLoans_Title" xml:space="preserve">
+    <value>Mes prêts</value>
+  </data>
+  <data name="MyLoans_Current" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="MyLoans_Past" xml:space="preserve">
+    <value>Passés</value>
+  </data>
+  <data name="MyLoans_NoCurrent" xml:space="preserve">
+    <value>Vous n'avez aucun livre emprunté en ce moment.</value>
+  </data>
+  <data name="MyLoans_NoPast" xml:space="preserve">
+    <value>Vous n'avez pas encore rendu de livre.</value>
+  </data>
+  <data name="Field_ReturnedOn" xml:space="preserve">
+    <value>Rendu le</value>
+  </data>
+  <data name="Field_Availability" xml:space="preserve">
+    <value>Disponibilité</value>
+  </data>
+  <data name="Book_Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="Book_NotAvailable" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="Book_CopiesCount" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
   <data name="Field_BorrowedOn" xml:space="preserve">
     <value>Emprunté le</value>
   </data>

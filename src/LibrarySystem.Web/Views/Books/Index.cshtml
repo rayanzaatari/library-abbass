@@ -49,7 +49,7 @@ else
                     <th scope="col">@L["Field_Author"]</th>
                     <th scope="col">@L["Field_Category"]</th>
                     <th scope="col">@L["Field_Isbn"]</th>
-                    <th scope="col">@L["Field_AvailableCopies"]</th>
+                    <th scope="col">@L["Field_Availability"]</th>
                     @if (isStaff)
                     {
                         <th scope="col"><span class="visually-hidden">@L["Action_Heading"]</span></th>
@@ -64,7 +64,17 @@ else
                         <td>@book.AuthorName</td>
                         <td>@book.CategoryName</td>
                         <td><bdi>@book.Isbn</bdi></td>
-                        <td>@book.AvailableCopies</td>
+                        <td>
+                            @if (book.IsAvailable)
+                            {
+                                <span class="badge text-bg-success">@L["Book_Available"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">@L["Book_NotAvailable"]</span>
+                            }
+                            <small class="text-muted">@L["Book_CopiesCount", book.AvailableCopies, book.TotalCopies]</small>
+                        </td>
                         @if (isStaff)
                         {
                             <td class="text-end">

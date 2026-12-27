@@ -1,0 +1,72 @@
+@model LibrarySystem.Web.Models.Loans.MyLoansViewModel
+@{
+    ViewData["Title"] = L["MyLoans_Title"];
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+<h2 class="h4">@L["MyLoans_Current"]</h2>
+@if (Model.Current.Count == 0)
+{
+    <p>@L["MyLoans_NoCurrent"]</p>
+}
+else
+{
+    <div class="table-responsive mb-4">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Book"]</th>
+                    <th scope="col">@L["Field_BorrowedOn"]</th>
+                    <th scope="col">@L["Field_DueOn"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loan in Model.Current)
+                {
+                    <tr>
+                        <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.BookTitle</a></td>
+                        <td><bdi>@loan.BorrowedAtUtc.ToLocalTime().ToString("d")</bdi></td>
+                        <td>
+                            <bdi>@loan.DueAtUtc.ToLocalTime().ToString("d")</bdi>
+                            @if (loan.IsOverdue)
+                            {
+                                <span class="badge text-bg-danger">@L["Loan_Overdue"]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2 class="h4">@L["MyLoans_Past"]</h2>
+@if (Model.Past.Count == 0)
+{
+    <p>@L["MyLoans_NoPast"]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Field_Book"]</th>
+                    <th scope="col">@L["Field_BorrowedOn"]</th>
+                    <th scope="col">@L["Field_ReturnedOn"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loan in Model.Past)
+                {
+                    <tr>
+                        <td><a asp-controller="Books" asp-action="Details" asp-route-id="@loan.BookId">@loan.BookTitle</a></td>
+                        <td><bdi>@loan.BorrowedAtUtc.ToLocalTime().ToString("d")</bdi></td>
+                        <td><bdi>@loan.ReturnedAtUtc?.ToLocalTime().ToString("d")</bdi></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

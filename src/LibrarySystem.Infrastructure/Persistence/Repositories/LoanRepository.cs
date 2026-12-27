@@ -29,6 +29,16 @@ public class LoanRepository(LibraryDbContext context) : ILoanRepository
             .ToListAsync();
     }
 
+    public async Task<IReadOnlyList<BorrowerLoanSummary>> GetForBorrowerAsync(string borrowerId, DateTime nowUtc) =>
+        await context.Loans
+            .Where(l => l.BorrowerId == borrowerId)
+            .OrderByDescending(l => l.BorrowedAtUtc).ThenByDescending(l => l.Id)
+            .Select(l => new BorrowerLoanSummary(
+                l.Id, l.BookId, l.Book!.Title,
+                l.BorrowedAtUtc, l.DueAtUtc, l.ReturnedAtUtc,
+                l.ReturnedAtUtc == null && l.DueAtUtc < nowUtc))
+            .ToListAsync();
+
     public Task<Loan?> GetByIdAsync(int id) =>
         context.Loans.Include(l => l.Book).FirstOrDefaultAsync(l => l.Id == id);
 
