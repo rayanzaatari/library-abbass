@@ -16,7 +16,7 @@ public class FakeLoanRepository : ILoanRepository
 
     public Task<Loan?> GetByIdAsync(int id) => Task.FromResult(Loans.SingleOrDefault(l => l.Id == id));
 
-    public Task AddAsync(Loan loan, Book book)
+    public Task AddAsync(Loan loan, Book book, int maxActiveLoans)
     {
         // EF Core fills Id and Book in the real repository. Their setters are private, so the fake uses reflection.
         typeof(Loan).GetProperty(nameof(Loan.Id))!.SetValue(loan, Loans.Count + 1);

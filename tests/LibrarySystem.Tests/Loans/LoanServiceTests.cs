@@ -138,8 +138,8 @@ public sealed class LoanServiceTests : IDisposable
         }
 
         book.CheckOut();
-        var loan = new Loan(book.Id, _borrowerId, Now.UtcDateTime, LoanService.LoanDays);
-        var error = await Assert.ThrowsAsync<DomainException>(() => repository.AddAsync(loan, book));
+        var loan = new Loan(book.Id, _borrowerId, Now.UtcDateTime, loanDays: 14);
+        var error = await Assert.ThrowsAsync<DomainException>(() => repository.AddAsync(loan, book, maxActiveLoans: 3));
 
         Assert.Equal("Loan_BookChanged", error.Code);
         using var saved = _database.CreateContext();
@@ -147,9 +147,53 @@ public sealed class LoanServiceTests : IDisposable
         await AssertStockAsync(book.Id, total: 2, available: 2);
     }
 
+    // The next two call the repository directly, like a request that passed the
+    // checks in LoanService just before another request saved its loan.
+    [Fact]
+    public async Task The_same_book_is_refused_while_saving_too()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+
+        await AssertNotSavedAsync("Loan_AlreadyBorrowed", _bookIds[0], loansBefore: 1);
+        await AssertStockAsync(_bookIds[0], total: 2, available: 1);
+    }
+
+    [Fact]
+    public async Task A_loan_over_the_limit_is_refused_while_saving_too()
+    {
+        foreach (var bookId in _bookIds.Take(3)) await _service.IssueAsync(bookId, _borrowerId);
+
+        await AssertNotSavedAsync("Loan_LimitReached", _bookIds[3], loansBefore: 3);
+        await AssertStockAsync(_bookIds[3], total: 2, available: 2);
+    }
+
+    [Fact]
+    public async Task The_database_refuses_a_second_open_loan_of_the_same_book()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+
+        _context.Loans.Add(new Loan(_bookIds[0], _borrowerId, Now.UtcDateTime, loanDays: 14));
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => _context.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task The_limit_and_the_loan_days_come_from_the_settings()
+    {
+        var service = CreateService(_context, new LoanSettings { MaxActiveLoans = 1, LoanDays = 7 });
+
+        var loan = await service.IssueAsync(_bookIds[0], _borrowerId);
+        var error = await Assert.ThrowsAsync<DomainException>(() => service.IssueAsync(_bookIds[1], _borrowerId));
+
+        Assert.Equal(Now.UtcDateTime.AddDays(7), loan.DueAtUtc);
+        Assert.Equal("Loan_LimitReached", error.Code);
+    }
+
     [Fact]
     public async Task The_last_copy_cannot_be_lent_twice_at_the_same_moment()
     {
+        var thirdId = AddUser("Borrower Three", await _context.Roles.SingleAsync(r => r.Name == AppRoles.Borrower));
+        await _context.SaveChangesAsync();
         await _service.IssueAsync(_bookIds[0], _borrowerId);
         using var otherContext = _database.CreateContext();
         var staleBook = await otherContext.Books.SingleAsync(b => b.Id == _bookIds[0]);
@@ -158,9 +202,9 @@ public sealed class LoanServiceTests : IDisposable
             .ExecuteUpdateAsync(set => set.SetProperty(b => b.RowVersion, new byte[] { 1 }));
 
         staleBook.CheckOut();
-        var loan = new Loan(staleBook.Id, _borrowerId, Now.UtcDateTime, LoanService.LoanDays);
+        var loan = new Loan(staleBook.Id, thirdId, Now.UtcDateTime, loanDays: 14);
         var error = await Assert.ThrowsAsync<DomainException>(
-            () => new LoanRepository(otherContext, _logger).AddAsync(loan, staleBook));
+            () => new LoanRepository(otherContext, _logger).AddAsync(loan, staleBook, maxActiveLoans: 3));
 
         Assert.Equal("Loan_NoCopies", error.Code);
         Assert.Equal([LogLevel.Warning], _logger.Levels);
@@ -260,7 +304,7 @@ public sealed class LoanServiceTests : IDisposable
     {
         await _service.IssueAsync(_bookIds[0], _borrowerId);
 
-        _clock.Current = Now.AddDays(LoanService.LoanDays);
+        _clock.Current = Now.AddDays(14);
         Assert.Empty(await _service.GetActiveAsync(overdueOnly: true));
 
         _clock.Current = _clock.Current.AddSeconds(1);
@@ -307,15 +351,31 @@ public sealed class LoanServiceTests : IDisposable
         return user.Id;
     }
 
-    private LoanService CreateService(LibraryDbContext context) => new(
+    private LoanService CreateService(LibraryDbContext context, LoanSettings? settings = null) => new(
         new LoanRepository(context, _logger),
         new BookRepository(context),
         new UserRepository(context, userManager: null!),
-        _clock);
+        _clock,
+        settings ?? new LoanSettings());
 
     private async Task AssertRefusedAsync(string code, int bookId, string borrowerId, int loansBefore)
     {
         var error = await Assert.ThrowsAsync<DomainException>(() => _service.IssueAsync(bookId, borrowerId));
+
+        Assert.Equal(code, error.Code);
+        using var saved = _database.CreateContext();
+        Assert.Equal(loansBefore, await saved.Loans.CountAsync());
+    }
+
+    private async Task AssertNotSavedAsync(string code, int bookId, int loansBefore)
+    {
+        using var context = _database.CreateContext();
+        var book = await context.Books.SingleAsync(b => b.Id == bookId);
+        book.CheckOut();
+        var loan = new Loan(bookId, _borrowerId, Now.UtcDateTime, loanDays: 14);
+
+        var error = await Assert.ThrowsAsync<DomainException>(
+            () => new LoanRepository(context, _logger).AddAsync(loan, book, maxActiveLoans: 3));
 
         Assert.Equal(code, error.Code);
         using var saved = _database.CreateContext();

@@ -18,13 +18,14 @@ public class LoanServiceUnitTests
     private readonly FakeBookRepository _books = new();
     private readonly FakeUserRepository _users = new();
     private readonly FakeClock _clock = new(Now);
+    private readonly LoanSettings _settings = new();
     private readonly LoanService _service;
 
     public LoanServiceUnitTests()
     {
         AddUser(BorrowerId, AppRoles.Borrower);
-        for (var id = 1; id <= LoanService.MaxActiveLoans + 1; id++) AddBook(id, copies: 2);
-        _service = new LoanService(_loans, _books, _users, _clock);
+        for (var id = 1; id <= _settings.MaxActiveLoans + 1; id++) AddBook(id, copies: 2);
+        _service = new LoanService(_loans, _books, _users, _clock, _settings);
     }
 
     [Fact]
@@ -36,7 +37,7 @@ public class LoanServiceUnitTests
         Assert.Equal(1, loan.BookId);
         Assert.Equal(BorrowerId, loan.BorrowerId);
         Assert.Equal(Now.UtcDateTime, loan.BorrowedAtUtc);
-        Assert.Equal(Now.UtcDateTime.AddDays(LoanService.LoanDays), loan.DueAtUtc);
+        Assert.Equal(Now.UtcDateTime.AddDays(_settings.LoanDays), loan.DueAtUtc);
         Assert.Equal(1, _books.Books[1].AvailableCopies);
     }
 
@@ -79,8 +80,8 @@ public class LoanServiceUnitTests
     [Fact]
     public async Task A_loan_over_the_limit_is_refused_and_takes_no_copy()
     {
-        for (var id = 1; id <= LoanService.MaxActiveLoans; id++) await _service.IssueAsync(id, BorrowerId);
-        var nextId = LoanService.MaxActiveLoans + 1;
+        for (var id = 1; id <= _settings.MaxActiveLoans; id++) await _service.IssueAsync(id, BorrowerId);
+        var nextId = _settings.MaxActiveLoans + 1;
 
         await AssertRefusedAsync("Loan_LimitReached", nextId, BorrowerId);
         Assert.Equal(2, _books.Books[nextId].AvailableCopies);
@@ -89,12 +90,12 @@ public class LoanServiceUnitTests
     [Fact]
     public async Task Returning_one_loan_makes_room_for_another()
     {
-        for (var id = 1; id <= LoanService.MaxActiveLoans; id++) await _service.IssueAsync(id, BorrowerId);
+        for (var id = 1; id <= _settings.MaxActiveLoans; id++) await _service.IssueAsync(id, BorrowerId);
         await _service.ReturnAsync(_loans.Loans[0].Id);
 
-        await _service.IssueAsync(LoanService.MaxActiveLoans + 1, BorrowerId);
+        await _service.IssueAsync(_settings.MaxActiveLoans + 1, BorrowerId);
 
-        Assert.Equal(LoanService.MaxActiveLoans, await _loans.CountActiveAsync(BorrowerId));
+        Assert.Equal(_settings.MaxActiveLoans, await _loans.CountActiveAsync(BorrowerId));
     }
 
     [Fact]

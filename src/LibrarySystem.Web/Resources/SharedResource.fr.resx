@@ -279,7 +279,7 @@
     <value>Aucun exemplaire de ce livre n'est disponible.</value>
   </data>
   <data name="Loan_LimitReached" xml:space="preserve">
-    <value>Cet emprunteur a déjà 3 prêts en cours, ce qui est le maximum.</value>
+    <value>Cet emprunteur a déjà atteint le nombre maximum de prêts en cours.</value>
   </data>
   <data name="Loan_AlreadyBorrowed" xml:space="preserve">
     <value>Cet emprunteur a déjà ce livre et ne l'a pas encore rendu.</value>
@@ -433,6 +433,9 @@
   </data>
   <data name="Stock_QuantityMustBePositive" xml:space="preserve">
     <value>La quantité doit être d'au moins 1.</value>
+  </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>Ce livre est introuvable, son stock n'a donc pas été modifié.</value>
   </data>
   <data name="Stock_ReasonInvalid" xml:space="preserve">
     <value>Choisissez une des raisons de la liste.</value>

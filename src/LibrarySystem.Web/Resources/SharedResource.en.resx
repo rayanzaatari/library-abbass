@@ -279,7 +279,7 @@
     <value>No copies of this book are available.</value>
   </data>
   <data name="Loan_LimitReached" xml:space="preserve">
-    <value>This borrower already has 3 active loans, which is the maximum.</value>
+    <value>This borrower already has the maximum number of active loans.</value>
   </data>
   <data name="Loan_AlreadyBorrowed" xml:space="preserve">
     <value>This borrower already has this book and has not returned it.</value>
@@ -433,6 +433,9 @@
   </data>
   <data name="Stock_QuantityMustBePositive" xml:space="preserve">
     <value>The quantity must be at least 1.</value>
+  </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>This book could not be found, so its stock was not changed.</value>
   </data>
   <data name="Stock_ReasonInvalid" xml:space="preserve">
     <value>Choose one of the reasons in the list.</value>
