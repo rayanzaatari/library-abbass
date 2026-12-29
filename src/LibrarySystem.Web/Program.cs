@@ -12,6 +12,7 @@ using LibrarySystem.Web.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 // Localization: all UI text lives in Resources/SharedResource.<culture>.resx.
@@ -51,6 +52,12 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<ILoanService, LoanService>();
+// The lending limits come from appsettings.json. A value below 1 stops the app at startup.
+builder.Services.AddOptions<LoanSettings>()
+    .BindConfiguration("Loans")
+    .Validate(s => s.MaxActiveLoans > 0 && s.LoanDays > 0, "Loans: MaxActiveLoans and LoanDays must be at least 1.")
+    .ValidateOnStart();
+builder.Services.AddSingleton(services => services.GetRequiredService<IOptions<LoanSettings>>().Value);
 // The clock. Asking for it instead of using DateTime.UtcNow lets tests set the time.
 builder.Services.AddSingleton(TimeProvider.System);
 

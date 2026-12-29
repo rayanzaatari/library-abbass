@@ -279,7 +279,7 @@
     <value>No copies of this book are available.</value>
   </data>
   <data name="Loan_LimitReached" xml:space="preserve">
-    <value>This borrower already has 3 active loans, which is the maximum.</value>
+    <value>This borrower already has the maximum number of active loans.</value>
   </data>
   <data name="Loan_AlreadyBorrowed" xml:space="preserve">
     <value>This borrower already has this book and has not returned it.</value>

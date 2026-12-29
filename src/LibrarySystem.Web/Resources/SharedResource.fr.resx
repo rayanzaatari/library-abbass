@@ -279,7 +279,7 @@
     <value>Aucun exemplaire de ce livre n'est disponible.</value>
   </data>
   <data name="Loan_LimitReached" xml:space="preserve">
-    <value>Cet emprunteur a déjà 3 prêts en cours, ce qui est le maximum.</value>
+    <value>Cet emprunteur a déjà atteint le nombre maximum de prêts en cours.</value>
   </data>
   <data name="Loan_AlreadyBorrowed" xml:space="preserve">
     <value>Cet emprunteur a déjà ce livre et ne l'a pas encore rendu.</value>

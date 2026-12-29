@@ -279,7 +279,7 @@
     <value>لا توجد نسخ متاحة من هذا الكتاب.</value>
   </data>
   <data name="Loan_LimitReached" xml:space="preserve">
-    <value>لدى هذا المستعير 3 إعارات حالية، وهو الحد الأقصى.</value>
+    <value>بلغ هذا المستعير الحد الأقصى من الإعارات الحالية.</value>
   </data>
   <data name="Loan_AlreadyBorrowed" xml:space="preserve">
     <value>هذا الكتاب معار حالياً لهذا المستعير ولم يُرجعه بعد.</value>

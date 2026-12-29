@@ -143,6 +143,10 @@ namespace LibrarySystem.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BorrowerId");
 
+                    b.HasIndex("BorrowerId", "BookId")
+                        .IsUnique()
+                        .HasFilter("[ReturnedAtUtc] IS NULL");
+
                     b.ToTable("Loans");
                 });
 
