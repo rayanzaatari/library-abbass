@@ -60,7 +60,8 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         if (book.TotalCopies > 0)
         {
             context.StockMovements.Add(
-                new StockMovement(book.Id, StockMovementType.Added, book.TotalCopies, nowUtc));
+                new StockMovement(
+                    book.Id, StockMovementType.Added, StockMovementReason.OpeningStock, book.TotalCopies, nowUtc));
             await context.SaveChangesAsync();
         }
 
@@ -76,6 +77,20 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         context.Entry(book).Property(b => b.RowVersion).OriginalValue = rowVersion;
         await SaveBookAsync();
     }
+
+    public async Task SaveStockChangeAsync(Book book, StockMovement movement)
+    {
+        context.Books.Update(book);
+        context.StockMovements.Add(movement);
+        await SaveBookAsync();
+    }
+
+    public async Task<IReadOnlyList<StockMovementSummary>> GetMovementsAsync(int bookId) =>
+        await context.StockMovements
+            .Where(m => m.BookId == bookId)
+            .OrderByDescending(m => m.CreatedAtUtc).ThenByDescending(m => m.Id)
+            .Select(m => new StockMovementSummary(m.Type, m.Reason, m.Quantity, m.CreatedAtUtc))
+            .ToListAsync();
 
     // Turns the two database errors a user can cause into messages they can read.
     private async Task SaveBookAsync()
