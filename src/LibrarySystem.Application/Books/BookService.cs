@@ -44,6 +44,35 @@ public class BookService(
         return true;
     }
 
+    public Task<IReadOnlyList<StockMovementSummary>> GetMovementsAsync(int bookId) =>
+        books.GetMovementsAsync(bookId);
+
+    public async Task<bool> AddCopiesAsync(int id, int quantity, StockMovementReason reason)
+    {
+        var book = await books.GetByIdAsync(id);
+        if (book is null) return false;
+
+        book.AddCopies(quantity);
+        await SaveStockChangeAsync(book, StockMovementType.Added, reason, quantity);
+        return true;
+    }
+
+    public async Task<bool> RemoveCopiesAsync(int id, int quantity, StockMovementReason reason)
+    {
+        var book = await books.GetByIdAsync(id);
+        if (book is null) return false;
+
+        book.RemoveCopies(quantity);
+        await SaveStockChangeAsync(book, StockMovementType.Removed, reason, quantity);
+        return true;
+    }
+
+    private Task SaveStockChangeAsync(Book book, StockMovementType type, StockMovementReason reason, int quantity)
+    {
+        var movement = new StockMovement(book.Id, type, reason, quantity, clock.GetUtcNow().UtcDateTime);
+        return books.SaveStockChangeAsync(book, movement);
+    }
+
     private async Task EnsureValidAsync(Book book, int? exceptId = null)
     {
         if (await books.IsbnExistsAsync(book.Isbn, exceptId)) throw new DomainException("Book_IsbnTaken");
