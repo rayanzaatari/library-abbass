@@ -266,6 +266,45 @@
   <data name="Book_CategoryNotFound" xml:space="preserve">
     <value>لم تعد هذه الفئة موجودة. اختر فئة أخرى.</value>
   </data>
+  <data name="Loan_Create" xml:space="preserve">
+    <value>إعارة كتاب</value>
+  </data>
+  <data name="Loan_BookOption" xml:space="preserve">
+    <value>{0} (المتاح: {1})</value>
+  </data>
+  <data name="Loan_Issued" xml:space="preserve">
+    <value>تمت إعارة الكتاب. موعد الإرجاع: {0}.</value>
+  </data>
+  <data name="Loan_NoCopies" xml:space="preserve">
+    <value>لا توجد نسخ متاحة من هذا الكتاب.</value>
+  </data>
+  <data name="Loan_LimitReached" xml:space="preserve">
+    <value>بلغ هذا المستعير الحد الأقصى من الإعارات الحالية.</value>
+  </data>
+  <data name="Loan_AlreadyBorrowed" xml:space="preserve">
+    <value>هذا الكتاب معار حالياً لهذا المستعير ولم يُرجعه بعد.</value>
+  </data>
+  <data name="Loan_BorrowerNotFound" xml:space="preserve">
+    <value>هذا المستعير غير موجود أو لم يعد بإمكانه الاستعارة. اختر مستعيراً آخر.</value>
+  </data>
+  <data name="Loan_BookNotFound" xml:space="preserve">
+    <value>هذا الكتاب لم يعد موجوداً. اختر كتاباً آخر.</value>
+  </data>
+  <data name="Loan_BookChanged" xml:space="preserve">
+    <value>عدّل شخص آخر هذا الكتاب في اللحظة نفسها، فلم تُحفظ الإعارة. حاول مرة أخرى.</value>
+  </data>
+  <data name="Loan_BorrowerRequired" xml:space="preserve">
+    <value>اختر مستعيراً.</value>
+  </data>
+  <data name="Loan_DaysMustBePositive" xml:space="preserve">
+    <value>يجب ألا تقل مدة الإعارة عن يوم واحد.</value>
+  </data>
+  <data name="Field_Borrower" xml:space="preserve">
+    <value>المستعير</value>
+  </data>
+  <data name="Field_Book" xml:space="preserve">
+    <value>الكتاب</value>
+  </data>
   <data name="Categories_All" xml:space="preserve">
     <value>كل الفئات</value>
   </data>
