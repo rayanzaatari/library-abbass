@@ -286,6 +286,38 @@ public sealed class LoanServiceTests : IDisposable
         Assert.Single(await _service.GetActiveAsync(overdueOnly: true));
     }
 
+    [Fact]
+    public async Task A_borrower_gets_only_their_own_loans()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+        await _service.IssueAsync(_bookIds[1], _otherBorrowerId);
+
+        var mine = Assert.Single(await _service.GetForBorrowerAsync(_borrowerId));
+        var theirs = Assert.Single(await _service.GetForBorrowerAsync(_otherBorrowerId));
+
+        Assert.Equal("Book 1", mine.BookTitle);
+        Assert.Equal("Book 2", theirs.BookTitle);
+        Assert.Empty(await _service.GetForBorrowerAsync("missing"));
+    }
+
+    [Fact]
+    public async Task A_borrower_sees_returned_loans_and_only_open_ones_can_be_overdue()
+    {
+        var returnedLate = await _service.IssueAsync(_bookIds[0], _borrowerId);
+        await _service.IssueAsync(_bookIds[1], _borrowerId);
+        _clock.Current = Now.AddDays(15);
+        await _service.ReturnAsync(returnedLate.Id);
+
+        var loans = await _service.GetForBorrowerAsync(_borrowerId);
+
+        var past = Assert.Single(loans, l => l.ReturnedAtUtc is not null);
+        var current = Assert.Single(loans, l => l.ReturnedAtUtc is null);
+        Assert.Equal("Book 1", past.BookTitle);
+        Assert.False(past.IsOverdue);
+        Assert.Equal("Book 2", current.BookTitle);
+        Assert.True(current.IsOverdue);
+    }
+
     private string AddUser(string fullName, IdentityRole role, bool isActive = true)
     {
         var user = new ApplicationUser { FullName = fullName, IsActive = isActive };

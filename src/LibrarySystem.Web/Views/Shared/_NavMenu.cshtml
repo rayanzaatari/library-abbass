@@ -25,6 +25,9 @@
     @if (isBorrower)
     {
         @* Borrower links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="MyLoans" asp-action="Index">@L["MyLoans_Title"]</a>
+        </li>
     }
     @if (isStaff)
     {

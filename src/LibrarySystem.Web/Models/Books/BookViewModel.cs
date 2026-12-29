@@ -12,6 +12,7 @@ public class BookViewModel
     public string CategoryName { get; init; } = string.Empty;
     public int TotalCopies { get; init; }
     public int AvailableCopies { get; init; }
+    public bool IsAvailable => AvailableCopies > 0;
 
     public static BookViewModel From(BookSummary book) => new()
     {
