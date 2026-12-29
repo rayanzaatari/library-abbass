@@ -32,11 +32,22 @@ public class LoanRepository(LibraryDbContext context) : ILoanRepository
     public Task<Loan?> GetByIdAsync(int id) =>
         context.Loans.Include(l => l.Book).FirstOrDefaultAsync(l => l.Id == id);
 
-    public async Task AddAsync(Loan loan, Book book)
+    public async Task AddAsync(Loan loan, Book book, int maxActiveLoans)
     {
+        await using var transaction = await context.Database.BeginTransactionAsync();
+
+        // This update changes no value. It locks the borrower's row until the transaction
+        // ends, so a second loan for the same borrower waits here and then sees the first.
+        await context.Users.Where(u => u.Id == loan.BorrowerId)
+            .ExecuteUpdateAsync(set => set.SetProperty(u => u.IsActive, u => u.IsActive));
+
+        if (await HasActiveAsync(loan.BorrowerId, loan.BookId)) throw new DomainException("Loan_AlreadyBorrowed");
+        if (await CountActiveAsync(loan.BorrowerId) >= maxActiveLoans) throw new DomainException("Loan_LimitReached");
+
         context.Books.Update(book);
         context.Loans.Add(loan);
         await SaveAsync("Loan_BookChanged");
+        await transaction.CommitAsync();
     }
 
     public async Task SaveReturnAsync(Loan loan, Book book)
@@ -55,6 +66,11 @@ public class LoanRepository(LibraryDbContext context) : ILoanRepository
         catch (DbUpdateConcurrencyException)
         {
             throw new DomainException(conflictCode);
+        }
+        // The unique index on Loans refuses a second open loan of the same book.
+        catch (DbUpdateException ex) when (ex.IsDuplicateKey())
+        {
+            throw new DomainException("Loan_AlreadyBorrowed");
         }
     }
 }

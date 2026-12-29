@@ -101,6 +101,7 @@ public sealed class BookServiceTests : IDisposable
         Assert.Equal(5, book.AvailableCopies);
         Assert.Equal(book.Id, movement.BookId);
         Assert.Equal(StockMovementType.Added, movement.Type);
+        Assert.Equal(StockMovementReason.OpeningStock, movement.Reason);
         Assert.Equal(5, movement.Quantity);
         Assert.Equal(Now.UtcDateTime, movement.CreatedAtUtc);
     }
