@@ -17,4 +17,6 @@ public interface IBookRepository
     // rowVersion is the version the user saw when they opened the form. If the row
     // has changed since then, this throws a DomainException and saves nothing.
     Task UpdateAsync(Book book, byte[] rowVersion);
+    Task SaveStockChangeAsync(Book book, StockMovement movement);
+    Task<IReadOnlyList<StockMovementSummary>> GetMovementsAsync(int bookId);
 }
