@@ -329,6 +329,9 @@
   <data name="Stock_QuantityMustBePositive" xml:space="preserve">
     <value>The quantity must be at least 1.</value>
   </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>This book could not be found, so its stock was not changed.</value>
+  </data>
   <data name="Stock_ReasonInvalid" xml:space="preserve">
     <value>Choose one of the reasons in the list.</value>
   </data>

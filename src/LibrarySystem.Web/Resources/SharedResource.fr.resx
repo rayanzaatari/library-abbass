@@ -329,6 +329,9 @@
   <data name="Stock_QuantityMustBePositive" xml:space="preserve">
     <value>La quantité doit être d'au moins 1.</value>
   </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>Ce livre est introuvable, son stock n'a donc pas été modifié.</value>
+  </data>
   <data name="Stock_ReasonInvalid" xml:space="preserve">
     <value>Choisissez une des raisons de la liste.</value>
   </data>

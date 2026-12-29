@@ -329,6 +329,9 @@
   <data name="Stock_QuantityMustBePositive" xml:space="preserve">
     <value>يجب أن تكون الكمية 1 على الأقل.</value>
   </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>تعذر العثور على هذا الكتاب، لذلك لم يتغير مخزونه.</value>
+  </data>
   <data name="Stock_ReasonInvalid" xml:space="preserve">
     <value>اختر أحد الأسباب من القائمة.</value>
   </data>
