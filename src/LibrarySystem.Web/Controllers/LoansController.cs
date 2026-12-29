@@ -17,6 +17,14 @@ public class LoansController(
     IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet]
+    public async Task<IActionResult> Index(bool overdueOnly = false) =>
+        View(new LoanListViewModel
+        {
+            OverdueOnly = overdueOnly,
+            Loans = await loanService.GetActiveAsync(overdueOnly),
+        });
+
+    [HttpGet]
     public Task<IActionResult> Create() => FormAsync(new LoanCreateViewModel());
 
     [HttpPost]
@@ -39,6 +47,23 @@ public class LoansController(
             AddError(ex);
             return await FormAsync(model);
         }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Return(int id, bool overdueOnly = false)
+    {
+        try
+        {
+            if (!await loanService.ReturnAsync(id)) return NotFound();
+            TempData["Success"] = localizer["Loan_Returned"].Value;
+        }
+        catch (DomainException ex)
+        {
+            TempData["Error"] = localizer[ex.Code].Value;
+        }
+
+        return RedirectToAction(nameof(Index), new { overdueOnly });
     }
 
     private async Task<IActionResult> FormAsync(LoanCreateViewModel model)

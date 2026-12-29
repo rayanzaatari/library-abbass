@@ -6,5 +6,7 @@ namespace LibrarySystem.Application.Loans;
 public interface ILoanService
 {
     Task<IReadOnlyList<UserSummary>> GetBorrowersAsync();
+    Task<IReadOnlyList<LoanSummary>> GetActiveAsync(bool overdueOnly);
     Task<Loan> IssueAsync(int bookId, string borrowerId);
+    Task<bool> ReturnAsync(int loanId);
 }

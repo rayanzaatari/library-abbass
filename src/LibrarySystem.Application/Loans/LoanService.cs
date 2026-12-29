@@ -16,6 +16,9 @@ public class LoanService(
     public async Task<IReadOnlyList<UserSummary>> GetBorrowersAsync() =>
         (await users.GetAllAsync()).Where(CanBorrow).ToList();
 
+    public Task<IReadOnlyList<LoanSummary>> GetActiveAsync(bool overdueOnly) =>
+        loans.GetActiveAsync(clock.GetUtcNow().UtcDateTime, overdueOnly);
+
     public async Task<Loan> IssueAsync(int bookId, string borrowerId)
     {
         var borrower = await users.GetAsync(borrowerId);
@@ -31,6 +34,17 @@ public class LoanService(
         var loan = new Loan(bookId, borrowerId, clock.GetUtcNow().UtcDateTime, settings.LoanDays);
         await loans.AddAsync(loan, book, settings.MaxActiveLoans);
         return loan;
+    }
+
+    public async Task<bool> ReturnAsync(int loanId)
+    {
+        var loan = await loans.GetByIdAsync(loanId);
+        if (loan is null) return false;
+
+        loan.Return(clock.GetUtcNow().UtcDateTime);
+        loan.Book!.CheckIn();
+        await loans.SaveReturnAsync(loan, loan.Book);
+        return true;
     }
 
     private static bool CanBorrow(UserSummary user) => user.IsActive && user.Role == AppRoles.Borrower;

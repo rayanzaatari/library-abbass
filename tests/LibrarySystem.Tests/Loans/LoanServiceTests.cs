@@ -17,6 +17,7 @@ public sealed class LoanServiceTests : IDisposable
     private readonly TestDatabase _database = new();
     private readonly LibraryDbContext _context;
     private readonly LoanService _service;
+    private readonly TestClock _clock = new();
     private readonly string _borrowerId;
     private readonly string _otherBorrowerId;
     private readonly string _librarianId;
@@ -107,10 +108,8 @@ public sealed class LoanServiceTests : IDisposable
     public async Task Returned_loans_do_not_count()
     {
         foreach (var bookId in _bookIds.Take(3)) await _service.IssueAsync(bookId, _borrowerId);
-        var returned = await _context.Loans.Include(l => l.Book).SingleAsync(l => l.BookId == _bookIds[0]);
-        returned.Return(Now.UtcDateTime);
-        returned.Book!.CheckIn();
-        await _context.SaveChangesAsync();
+        var returned = await _context.Loans.SingleAsync(l => l.BookId == _bookIds[0]);
+        await _service.ReturnAsync(returned.Id);
 
         await _service.IssueAsync(_bookIds[0], _borrowerId);
 
@@ -200,6 +199,93 @@ public sealed class LoanServiceTests : IDisposable
         Assert.Equal(["Borrower One", "Borrower Two"], borrowers.Select(b => b.FullName));
     }
 
+    [Fact]
+    public async Task Returning_a_loan_saves_the_date_and_puts_one_copy_back()
+    {
+        var loan = await _service.IssueAsync(_bookIds[0], _borrowerId);
+        _clock.Current = Now.AddDays(5);
+
+        Assert.True(await _service.ReturnAsync(loan.Id));
+
+        using var saved = _database.CreateContext();
+        Assert.Equal(Now.UtcDateTime.AddDays(5), (await saved.Loans.SingleAsync()).ReturnedAtUtc);
+        await AssertStockAsync(_bookIds[0], total: 2, available: 2);
+    }
+
+    [Fact]
+    public async Task Returning_twice_is_refused_and_stock_goes_back_only_once()
+    {
+        var loan = await _service.IssueAsync(_bookIds[0], _borrowerId);
+        await _service.IssueAsync(_bookIds[0], _otherBorrowerId);
+        await _service.ReturnAsync(loan.Id);
+        _clock.Current = Now.AddDays(1);
+
+        var error = await Assert.ThrowsAsync<DomainException>(() => _service.ReturnAsync(loan.Id));
+
+        Assert.Equal("Loan_AlreadyReturned", error.Code);
+        using var saved = _database.CreateContext();
+        Assert.Equal(Now.UtcDateTime, (await saved.Loans.SingleAsync(l => l.Id == loan.Id)).ReturnedAtUtc);
+        await AssertStockAsync(_bookIds[0], total: 2, available: 1);
+    }
+
+    [Fact]
+    public async Task Returning_a_missing_loan_finds_nothing() =>
+        Assert.False(await _service.ReturnAsync(999));
+
+    [Fact]
+    public async Task A_return_is_refused_when_the_book_changes_at_the_same_moment()
+    {
+        var issued = await _service.IssueAsync(_bookIds[0], _borrowerId);
+        var repository = new LoanRepository(_context);
+        var loan = (await repository.GetByIdAsync(issued.Id))!;
+        using (var other = _database.CreateContext())
+        {
+            await other.Books.Where(b => b.Id == loan.BookId)
+                .ExecuteUpdateAsync(set => set.SetProperty(b => b.RowVersion, new byte[] { 1 }));
+        }
+
+        loan.Return(Now.UtcDateTime);
+        loan.Book!.CheckIn();
+        var error = await Assert.ThrowsAsync<DomainException>(() => repository.SaveReturnAsync(loan, loan.Book));
+
+        Assert.Equal("Loan_ReturnNotSaved", error.Code);
+        using var saved = _database.CreateContext();
+        Assert.Null((await saved.Loans.SingleAsync()).ReturnedAtUtc);
+        await AssertStockAsync(_bookIds[0], total: 2, available: 1);
+    }
+
+    [Fact]
+    public async Task The_overdue_list_has_only_late_loans_that_are_not_returned()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+        var returnedLate = await _service.IssueAsync(_bookIds[1], _borrowerId);
+        _clock.Current = Now.AddDays(10);
+        await _service.IssueAsync(_bookIds[2], _otherBorrowerId);
+        _clock.Current = Now.AddDays(15);
+        await _service.ReturnAsync(returnedLate.Id);
+
+        var overdue = Assert.Single(await _service.GetActiveAsync(overdueOnly: true));
+        var active = await _service.GetActiveAsync(overdueOnly: false);
+
+        Assert.Equal("Book 1", overdue.BookTitle);
+        Assert.Equal("Borrower One", overdue.BorrowerName);
+        Assert.True(overdue.IsOverdue);
+        Assert.Equal(["Book 1", "Book 3"], active.Select(l => l.BookTitle));
+        Assert.Equal([true, false], active.Select(l => l.IsOverdue));
+    }
+
+    [Fact]
+    public async Task A_loan_is_not_overdue_at_the_exact_due_time()
+    {
+        await _service.IssueAsync(_bookIds[0], _borrowerId);
+
+        _clock.Current = Now.AddDays(14);
+        Assert.Empty(await _service.GetActiveAsync(overdueOnly: true));
+
+        _clock.Current = _clock.Current.AddSeconds(1);
+        Assert.Single(await _service.GetActiveAsync(overdueOnly: true));
+    }
+
     private string AddUser(string fullName, IdentityRole role, bool isActive = true)
     {
         var user = new ApplicationUser { FullName = fullName, IsActive = isActive };
@@ -208,11 +294,11 @@ public sealed class LoanServiceTests : IDisposable
         return user.Id;
     }
 
-    private static LoanService CreateService(LibraryDbContext context, LoanSettings? settings = null) => new(
+    private LoanService CreateService(LibraryDbContext context, LoanSettings? settings = null) => new(
         new LoanRepository(context),
         new BookRepository(context),
         new UserRepository(context, userManager: null!),
-        new FixedClock(),
+        _clock,
         settings ?? new LoanSettings());
 
     private async Task AssertRefusedAsync(string code, int bookId, string borrowerId, int loansBefore)
@@ -247,8 +333,10 @@ public sealed class LoanServiceTests : IDisposable
         Assert.Equal(available, book.AvailableCopies);
     }
 
-    private class FixedClock : TimeProvider
+    private class TestClock : TimeProvider
     {
-        public override DateTimeOffset GetUtcNow() => Now;
+        public DateTimeOffset Current { get; set; } = Now;
+
+        public override DateTimeOffset GetUtcNow() => Current;
     }
 }

@@ -299,6 +299,42 @@
   <data name="Loan_DaysMustBePositive" xml:space="preserve">
     <value>Le prêt doit durer au moins un jour.</value>
   </data>
+  <data name="Loans_Title" xml:space="preserve">
+    <value>Prêts en cours</value>
+  </data>
+  <data name="Loans_OverdueTitle" xml:space="preserve">
+    <value>Prêts en retard</value>
+  </data>
+  <data name="Loans_Empty" xml:space="preserve">
+    <value>Aucun livre n'est prêté en ce moment.</value>
+  </data>
+  <data name="Loans_NoneOverdue" xml:space="preserve">
+    <value>Aucun prêt n'est en retard.</value>
+  </data>
+  <data name="Loan_Overdue" xml:space="preserve">
+    <value>En retard</value>
+  </data>
+  <data name="Loan_Return" xml:space="preserve">
+    <value>Rendre</value>
+  </data>
+  <data name="Loan_Returned" xml:space="preserve">
+    <value>Le livre a été rendu.</value>
+  </data>
+  <data name="Loan_AlreadyReturned" xml:space="preserve">
+    <value>Ce prêt a déjà été rendu.</value>
+  </data>
+  <data name="Loan_NothingToReturn" xml:space="preserve">
+    <value>Tous les exemplaires de ce livre sont déjà à la bibliothèque.</value>
+  </data>
+  <data name="Loan_ReturnNotSaved" xml:space="preserve">
+    <value>Quelqu'un d'autre a modifié ce livre au même moment, le retour n'a donc pas été enregistré. Réessayez.</value>
+  </data>
+  <data name="Field_BorrowedOn" xml:space="preserve">
+    <value>Emprunté le</value>
+  </data>
+  <data name="Field_DueOn" xml:space="preserve">
+    <value>À rendre le</value>
+  </data>
   <data name="Field_Borrower" xml:space="preserve">
     <value>Emprunteur</value>
   </data>
