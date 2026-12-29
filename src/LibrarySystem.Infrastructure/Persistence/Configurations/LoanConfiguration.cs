@@ -17,5 +17,10 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
         builder.HasOne<ApplicationUser>().WithMany().HasForeignKey(l => l.BorrowerId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(l => l.BorrowerId);
+
+        // A borrower can have only one open loan of a book. Returned loans don't count.
+        builder.HasIndex(l => new { l.BorrowerId, l.BookId })
+            .IsUnique()
+            .HasFilter("[ReturnedAtUtc] IS NULL");
     }
 }

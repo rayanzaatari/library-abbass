@@ -4,6 +4,7 @@ using LibrarySystem.Application.Categories;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Constants;
 using LibrarySystem.Web.Models.Books;
+using LibrarySystem.Web.Models.Stock;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -40,7 +41,15 @@ public class BooksController(
         var book = await bookService.GetAsync(id);
         if (book is null) return NotFound();
 
-        return View(BookViewModel.From(book));
+        var isStaff = User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Librarian);
+        var movements = isStaff ? await bookService.GetMovementsAsync(id) : [];
+
+        return View(new BookDetailsViewModel
+        {
+            Book = BookViewModel.From(book),
+            IsStaff = isStaff,
+            Movements = movements.Select(StockMovementViewModel.From).ToList(),
+        });
     }
 
     [HttpGet]
