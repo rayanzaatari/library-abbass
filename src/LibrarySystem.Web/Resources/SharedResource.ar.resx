@@ -344,6 +344,63 @@
   <data name="Validation_Range" xml:space="preserve">
     <value>يجب أن تكون قيمة حقل {0} بين {1} و{2}.</value>
   </data>
+  <data name="Stock_Add" xml:space="preserve">
+    <value>إضافة نسخ</value>
+  </data>
+  <data name="Stock_Remove" xml:space="preserve">
+    <value>إزالة نسخ</value>
+  </data>
+  <data name="Stock_Added" xml:space="preserve">
+    <value>تمت إضافة النسخ.</value>
+  </data>
+  <data name="Stock_Removed" xml:space="preserve">
+    <value>تمت إزالة النسخ.</value>
+  </data>
+  <data name="Stock_History" xml:space="preserve">
+    <value>سجل المخزون</value>
+  </data>
+  <data name="Stock_NoMovements" xml:space="preserve">
+    <value>لا توجد تغييرات في المخزون بعد.</value>
+  </data>
+  <data name="Stock_NotEnoughAvailable" xml:space="preserve">
+    <value>لا يمكنك إزالة نسخ أكثر من المتاح. يجب إرجاع النسخ المعارة أولاً.</value>
+  </data>
+  <data name="Stock_QuantityMustBePositive" xml:space="preserve">
+    <value>يجب أن تكون الكمية 1 على الأقل.</value>
+  </data>
+  <data name="Stock_InvalidBookId" xml:space="preserve">
+    <value>تعذر العثور على هذا الكتاب، لذلك لم يتغير مخزونه.</value>
+  </data>
+  <data name="Stock_ReasonInvalid" xml:space="preserve">
+    <value>اختر أحد الأسباب من القائمة.</value>
+  </data>
+  <data name="StockReason_OpeningStock" xml:space="preserve">
+    <value>المخزون الافتتاحي</value>
+  </data>
+  <data name="StockReason_Purchased" xml:space="preserve">
+    <value>شراء</value>
+  </data>
+  <data name="StockReason_Donated" xml:space="preserve">
+    <value>تبرع</value>
+  </data>
+  <data name="StockReason_Damaged" xml:space="preserve">
+    <value>تالف</value>
+  </data>
+  <data name="StockReason_Lost" xml:space="preserve">
+    <value>مفقود</value>
+  </data>
+  <data name="Field_Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="Field_Reason" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="Field_Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Field_Change" xml:space="preserve">
+    <value>التغيير</value>
+  </data>
   <data name="Users_Title" xml:space="preserve">
     <value>المستخدمون</value>
   </data>
