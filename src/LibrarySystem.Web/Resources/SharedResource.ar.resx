@@ -539,6 +539,12 @@
   <data name="Action_Activate" xml:space="preserve">
     <value>تفعيل</value>
   </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="NotFound_Body" xml:space="preserve">
+    <value>هذه الصفحة غير موجودة، أو تم حذف العنصر.</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>خطأ</value>
   </data>
@@ -546,22 +552,10 @@
     <value>حدث خطأ ما.</value>
   </data>
   <data name="Error_Body" xml:space="preserve">
-    <value>حدث خطأ أثناء معالجة طلبك.</value>
+    <value>تعذّر إكمال طلبك. حاول مرة أخرى، وإذا استمرت المشكلة فأعطِ رقم الطلب أدناه لموظفي المكتبة.</value>
   </data>
   <data name="Error_RequestId" xml:space="preserve">
     <value>رقم الطلب:</value>
-  </data>
-  <data name="Error_DevModeHeading" xml:space="preserve">
-    <value>وضع التطوير</value>
-  </data>
-  <data name="Error_DevModeBody" xml:space="preserve">
-    <value>التبديل إلى بيئة التطوير (Development) يعرض معلومات أكثر تفصيلاً عن الخطأ الذي حدث.</value>
-  </data>
-  <data name="Error_DevModeWarning" xml:space="preserve">
-    <value>يجب عدم تفعيل بيئة التطوير في التطبيقات المنشورة، لأنها قد تعرض معلومات حساسة من الاستثناءات للمستخدمين.</value>
-  </data>
-  <data name="Error_DevModeHowTo" xml:space="preserve">
-    <value>للتصحيح محلياً، اضبط متغير البيئة ASPNETCORE_ENVIRONMENT على Development ثم أعد تشغيل التطبيق.</value>
   </data>
   <data name="Identity_DefaultError" xml:space="preserve">
     <value>حدث خطأ غير معروف.</value>

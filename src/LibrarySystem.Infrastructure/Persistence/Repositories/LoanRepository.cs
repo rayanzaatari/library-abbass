@@ -2,10 +2,11 @@ using LibrarySystem.Application.Loans;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LibrarySystem.Infrastructure.Persistence.Repositories;
 
-public class LoanRepository(LibraryDbContext context) : ILoanRepository
+public class LoanRepository(LibraryDbContext context, ILogger<LoanRepository> logger) : ILoanRepository
 {
     public Task<int> CountActiveAsync(string borrowerId) =>
         context.Loans.CountAsync(l => l.BorrowerId == borrowerId && l.ReturnedAtUtc == null);
@@ -56,26 +57,34 @@ public class LoanRepository(LibraryDbContext context) : ILoanRepository
 
         context.Books.Update(book);
         context.Loans.Add(loan);
-        await SaveAsync("Loan_BookChanged");
-        await transaction.CommitAsync();
+        if (await TrySaveAsync(book.Id))
+        {
+            await transaction.CommitAsync();
+            return;
+        }
+
+        var hasCopies = await context.Books.AnyAsync(b => b.Id == book.Id && b.AvailableCopies > 0);
+        throw new DomainException(hasCopies ? "Loan_BookChanged" : "Loan_NoCopies");
     }
 
     public async Task SaveReturnAsync(Loan loan, Book book)
     {
         context.Books.Update(book);
         context.Loans.Update(loan);
-        await SaveAsync("Loan_ReturnNotSaved");
+        if (!await TrySaveAsync(book.Id)) throw new DomainException("Loan_ReturnNotSaved");
     }
 
-    private async Task SaveAsync(string conflictCode)
+    private async Task<bool> TrySaveAsync(int bookId)
     {
         try
         {
             await context.SaveChangesAsync();
+            return true;
         }
-        catch (DbUpdateConcurrencyException)
+        catch (DbUpdateConcurrencyException ex)
         {
-            throw new DomainException(conflictCode);
+            logger.LogWarning(ex, "Book {BookId} was changed by another request, so nothing was saved.", bookId);
+            return false;
         }
         // The unique index on Loans refuses a second open loan of the same book.
         catch (DbUpdateException ex) when (ex.IsDuplicateKey())

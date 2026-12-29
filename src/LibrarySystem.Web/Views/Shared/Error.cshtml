@@ -3,19 +3,14 @@
     ViewData["Title"] = L["Error_Title"];
 }
 
-<h1 class="text-danger">@L["Error_Heading"]</h1>
-<h2 class="text-danger">@L["Error_Body"]</h2>
+<h1>@L["Error_Heading"]</h1>
+<p>@L["Error_Body"]</p>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>@L["Error_RequestId"]</strong> <code>@Model.RequestId</code>
+        <strong>@L["Error_RequestId"]</strong> <code dir="ltr">@Model.RequestId</code>
     </p>
 }
 
-<h3>@L["Error_DevModeHeading"]</h3>
-<p>@L["Error_DevModeBody"]</p>
-<p>
-    <strong>@L["Error_DevModeWarning"]</strong>
-    @L["Error_DevModeHowTo"]
-</p>
+<a asp-controller="Home" asp-action="Index">@L["AccessDenied_Back"]</a>

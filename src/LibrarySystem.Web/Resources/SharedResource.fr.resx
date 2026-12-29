@@ -539,6 +539,12 @@
   <data name="Action_Activate" xml:space="preserve">
     <value>Activer</value>
   </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Page introuvable</value>
+  </data>
+  <data name="NotFound_Body" xml:space="preserve">
+    <value>Cette page n'existe pas, ou l'élément a été supprimé.</value>
+  </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Erreur</value>
   </data>
@@ -546,22 +552,10 @@
     <value>Une erreur s'est produite.</value>
   </data>
   <data name="Error_Body" xml:space="preserve">
-    <value>Une erreur s'est produite lors du traitement de votre demande.</value>
+    <value>Votre demande n'a pas pu être traitée. Réessayez et, si le problème persiste, communiquez l'ID de la demande ci-dessous au personnel de la bibliothèque.</value>
   </data>
   <data name="Error_RequestId" xml:space="preserve">
     <value>ID de la demande :</value>
-  </data>
-  <data name="Error_DevModeHeading" xml:space="preserve">
-    <value>Mode développement</value>
-  </data>
-  <data name="Error_DevModeBody" xml:space="preserve">
-    <value>Passer à l'environnement Development affichera des informations plus détaillées sur l'erreur.</value>
-  </data>
-  <data name="Error_DevModeWarning" xml:space="preserve">
-    <value>L'environnement Development ne doit pas être activé pour les applications déployées. Il peut montrer des informations sensibles issues des exceptions aux utilisateurs.</value>
-  </data>
-  <data name="Error_DevModeHowTo" xml:space="preserve">
-    <value>Pour déboguer en local, définissez la variable d'environnement ASPNETCORE_ENVIRONMENT sur Development et redémarrez l'application.</value>
   </data>
   <data name="Identity_DefaultError" xml:space="preserve">
     <value>Une erreur inconnue s'est produite.</value>
