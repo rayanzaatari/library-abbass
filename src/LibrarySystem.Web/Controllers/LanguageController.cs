@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
 namespace LibrarySystem.Web.Controllers;
 
+// Public on purpose: the language can be changed before signing in.
+[AllowAnonymous]
 public class LanguageController(IOptions<RequestLocalizationOptions> localizationOptions) : Controller
 {
     // Saves the chosen language in a cookie, then goes back to the page the user was on.
