@@ -632,4 +632,31 @@
   <data name="Book_NoCategories" xml:space="preserve">
     <value>Il n'y a pas encore de catégories. Ajoutez une catégorie avant d'ajouter un livre.</value>
   </data>
+  <data name="Pager_Label" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Pager_Previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="Pager_Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Pager_Position" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>Exemplaires disponibles</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>Prêts en cours</value>
+  </data>
+  <data name="Dashboard_OverdueLoans" xml:space="preserve">
+    <value>Prêts en retard</value>
+  </data>
 </root>

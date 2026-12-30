@@ -1,4 +1,5 @@
 using LibrarySystem.Application.Books;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Tests.Fakes;
@@ -10,7 +11,8 @@ public class FakeBookRepository : IBookRepository
     public Task<Book?> GetByIdAsync(int id) => Task.FromResult(Books.GetValueOrDefault(id));
 
     // LoanService doesn't use these. If that changes, the test fails with a clear error.
-    public Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId) => throw new NotSupportedException();
+    public Task<PagedResult<BookSummary>> SearchAsync(string? search, int? categoryId, int page, int pageSize) => throw new NotSupportedException();
+    public Task<IReadOnlyList<BookSummary>> GetAllAsync() => throw new NotSupportedException();
     public Task<BookSummary?> GetSummaryAsync(int id) => throw new NotSupportedException();
     public Task<bool> IsbnExistsAsync(string isbn, int? exceptId = null) => throw new NotSupportedException();
     public Task AddAsync(Book book, DateTime nowUtc) => throw new NotSupportedException();

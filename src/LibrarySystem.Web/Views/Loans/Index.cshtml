@@ -54,7 +54,7 @@ else
                             }
                         </td>
                         <td class="text-end">
-                            <form asp-action="Return" asp-route-id="@loan.Id" asp-route-overdueOnly="@Model.OverdueOnly" method="post">
+                            <form asp-action="Return" asp-route-id="@loan.Id" asp-route-overdueOnly="@Model.OverdueOnly" asp-route-page="@Model.Pager.Page" method="post">
                                 <button type="submit" class="btn btn-sm btn-outline-primary">@L["Loan_Return"]</button>
                             </form>
                         </td>
@@ -63,4 +63,5 @@ else
             </tbody>
         </table>
     </div>
+    <partial name="_Pager" model="Model.Pager" />
 }

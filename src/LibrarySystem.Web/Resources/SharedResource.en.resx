@@ -632,4 +632,31 @@
   <data name="Book_NoCategories" xml:space="preserve">
     <value>There are no categories yet. Add a category before you add a book.</value>
   </data>
+  <data name="Pager_Label" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Pager_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Pager_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Pager_Position" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>Available copies</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>Active loans</value>
+  </data>
+  <data name="Dashboard_OverdueLoans" xml:space="preserve">
+    <value>Overdue loans</value>
+  </data>
 </root>

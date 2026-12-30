@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Application.Books;
@@ -7,7 +8,9 @@ namespace LibrarySystem.Application.Books;
 public interface IBookRepository
 {
     // A null search or categoryId means "don't filter by this".
-    Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId);
+    Task<PagedResult<BookSummary>> SearchAsync(string? search, int? categoryId, int page, int pageSize);
+    // Every book, for the dropdown on the loan form.
+    Task<IReadOnlyList<BookSummary>> GetAllAsync();
     Task<BookSummary?> GetSummaryAsync(int id);
     Task<Book?> GetByIdAsync(int id);
     // exceptId skips the book being edited, so it doesn't clash with itself.

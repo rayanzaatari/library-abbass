@@ -1,0 +1,17 @@
+@model LibrarySystem.Web.Models.Shared.PagerViewModel
+@* Previous and next links under a list. The links stay on the current page's action. *@
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-center align-items-center gap-3 mt-3" aria-label="@L["Pager_Label"]">
+        @if (Model.HasPrevious)
+        {
+            <a class="btn btn-outline-primary" rel="prev" asp-all-route-data="Model.RouteValues" asp-route-page="@(Model.Page - 1)">@L["Pager_Previous"]</a>
+        }
+        <span>@L["Pager_Position", Model.Page, Model.TotalPages]</span>
+        @if (Model.HasNext)
+        {
+            <a class="btn btn-outline-primary" rel="next" asp-all-route-data="Model.RouteValues" asp-route-page="@(Model.Page + 1)">@L["Pager_Next"]</a>
+        }
+    </nav>
+}

@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.Loans;
 using LibrarySystem.Domain.Entities;
 
@@ -31,7 +32,8 @@ public class FakeLoanRepository : ILoanRepository
         return Task.CompletedTask;
     }
 
-    // These two are database queries, so LoanServiceTests checks them with SQLite.
-    public Task<IReadOnlyList<LoanSummary>> GetActiveAsync(DateTime nowUtc, bool overdueOnly) => throw new NotSupportedException();
-    public Task<IReadOnlyList<BorrowerLoanSummary>> GetForBorrowerAsync(string borrowerId, DateTime nowUtc) => throw new NotSupportedException();
+    // These are database queries, so LoanServiceTests checks them with SQLite.
+    public Task<PagedResult<LoanSummary>> GetActiveAsync(DateTime nowUtc, bool overdueOnly, int page, int pageSize) => throw new NotSupportedException();
+    public Task<IReadOnlyList<BorrowerLoanSummary>> GetCurrentForBorrowerAsync(string borrowerId, DateTime nowUtc) => throw new NotSupportedException();
+    public Task<PagedResult<BorrowerLoanSummary>> GetPastForBorrowerAsync(string borrowerId, int page, int pageSize) => throw new NotSupportedException();
 }

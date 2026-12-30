@@ -1,6 +1,7 @@
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Application.Dashboard;
 using LibrarySystem.Application.Loans;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Infrastructure.Identity;
@@ -55,6 +56,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 // The lending limits come from appsettings.json. A value below 1 stops the app at startup.
 builder.Services.AddOptions<LoanSettings>()
     .BindConfiguration("Loans")

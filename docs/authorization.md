@@ -27,6 +27,7 @@ Who can open each page and send each form. Every row was tested against the runn
 | Create, edit, delete an author | `/Authors/Create`, `/Authors/Edit/{id}`, `/Authors/Delete/{id}` | Sign in | No | Yes | Yes |
 | Categories | `/Categories` | Sign in | No | Yes | Yes |
 | Create, edit, delete a category | `/Categories/Create`, `/Categories/Edit/{id}`, `/Categories/Delete/{id}` | Sign in | No | Yes | Yes |
+| Dashboard | `/Dashboard` | Sign in | No | Yes | Yes |
 | Current and overdue loans | `/Loans`, `/Loans?overdueOnly=true` | Sign in | No | Yes | Yes |
 | Issue a loan | `/Loans/Create` | Sign in | No | Yes | Yes |
 | My loans | `/MyLoans` | Sign in | Yes | No | No |
