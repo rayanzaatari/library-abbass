@@ -1,4 +1,5 @@
 using LibrarySystem.Infrastructure.Identity;
+using LibrarySystem.Infrastructure.Persistence;
 using LibrarySystem.Web;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+
+    // Example books and loans, never on a real server. See "Demo data" in the README.
+    if (app.Environment.IsDevelopment()) await DemoDataSeeder.SeedAsync(scope.ServiceProvider);
 }
 
 // Configure the HTTP request pipeline.
