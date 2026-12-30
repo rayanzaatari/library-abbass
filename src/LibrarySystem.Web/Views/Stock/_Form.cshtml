@@ -1,0 +1,23 @@
+@model LibrarySystem.Web.Models.Stock.StockChangeViewModel
+
+<p><strong>@Model.BookTitle</strong></p>
+<p>
+    @L["Field_AvailableCopies"]: @Model.AvailableCopies<br />
+    @L["Field_TotalCopies"]: @Model.TotalCopies
+</p>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Quantity" class="form-label"></label>
+    <input asp-for="Quantity" class="form-control" />
+    <span asp-validation-for="Quantity" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Reason" class="form-label"></label>
+    <select asp-for="Reason" asp-items="Model.Reasons" class="form-select">
+        <option value="">@L["Choose_Option"]</option>
+    </select>
+    <span asp-validation-for="Reason" class="text-danger"></span>
+</div>

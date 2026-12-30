@@ -5,10 +5,13 @@ namespace LibrarySystem.Domain.Entities;
 
 public class Loan
 {
-    private Loan () { }
+    private Loan() { }
 
     public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
     {
+        if (string.IsNullOrWhiteSpace(borrowerId)) throw new DomainException("Loan_BorrowerRequired");
+        if (loanDays <= 0) throw new DomainException("Loan_DaysMustBePositive");
+
         BookId = bookId;
         BorrowerId = borrowerId;
         BorrowedAtUtc = nowUtc;

@@ -1,0 +1,11 @@
+@model LibrarySystem.Web.Models.Authors.AuthorFormViewModel
+@* The fields shared by the create and edit pages. *@
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" autocomplete="off" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<button type="submit" class="btn btn-primary">@L["Action_Save"]</button>
+<a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Cancel"]</a>

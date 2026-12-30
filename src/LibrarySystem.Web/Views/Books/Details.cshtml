@@ -1,0 +1,64 @@
+@model LibrarySystem.Web.Models.Books.BookDetailsViewModel
+@{
+    ViewData["Title"] = Model.Book.Title;
+}
+
+<h1>@Model.Book.Title</h1>
+
+<partial name="_StatusMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">@L["Field_Isbn"]</dt>
+    <dd class="col-sm-9"><bdi>@Model.Book.Isbn</bdi></dd>
+    <dt class="col-sm-3">@L["Field_Author"]</dt>
+    <dd class="col-sm-9">@Model.Book.AuthorName</dd>
+    <dt class="col-sm-3">@L["Field_Category"]</dt>
+    <dd class="col-sm-9">@Model.Book.CategoryName</dd>
+    <dt class="col-sm-3">@L["Field_AvailableCopies"]</dt>
+    <dd class="col-sm-9">@Model.Book.AvailableCopies</dd>
+    <dt class="col-sm-3">@L["Field_TotalCopies"]</dt>
+    <dd class="col-sm-9">@Model.Book.TotalCopies</dd>
+</dl>
+
+@* Hiding the button is only for convenience. The Edit action checks the role again. *@
+@if (Model.IsStaff)
+{
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Book.Id">@L["Action_Edit"]</a>
+    <a class="btn btn-outline-primary" asp-controller="Stock" asp-action="Add" asp-route-id="@Model.Book.Id">@L["Stock_Add"]</a>
+    <a class="btn btn-outline-danger" asp-controller="Stock" asp-action="Remove" asp-route-id="@Model.Book.Id">@L["Stock_Remove"]</a>
+}
+<a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Back"]</a>
+
+@if (Model.IsStaff)
+{
+    <h2 class="h4 mt-4">@L["Stock_History"]</h2>
+
+    @if (Model.Movements.Count == 0)
+    {
+        <p>@L["Stock_NoMovements"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Field_Date"]</th>
+                        <th scope="col">@L["Field_Change"]</th>
+                        <th scope="col">@L["Field_Reason"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movement in Model.Movements)
+                    {
+                        <tr>
+                            <td><bdi>@movement.CreatedAt.ToString("g")</bdi></td>
+                            <td><bdi dir="ltr">@movement.Change</bdi></td>
+                            <td>@L[movement.ReasonKey]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

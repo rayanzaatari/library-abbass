@@ -1,0 +1,27 @@
+@model LibrarySystem.Web.Models.Books.BookCreateViewModel
+@{
+    ViewData["Title"] = L["Book_Create"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <partial name="_Form" />
+
+            <div class="mb-3">
+                <label asp-for="OpeningStock" class="form-label"></label>
+                <input asp-for="OpeningStock" class="form-control" />
+                <span asp-validation-for="OpeningStock" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@L["Action_Save"]</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Cancel"]</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

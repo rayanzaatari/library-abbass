@@ -1,0 +1,52 @@
+@* Main menu. Hiding a link is only for convenience: the controller behind it
+   must still have [Authorize(Roles = ...)], because anyone can type the URL. *@
+@{
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+    var isStaff = isAdmin || User.IsInRole(AppRoles.Librarian);
+    var isBorrower = User.IsInRole(AppRoles.Borrower);
+}
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a>
+    </li>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Books" asp-action="Index">@L["Books_Title"]</a>
+        </li>
+    }
+
+    @* Add each role's link here together with its page. *@
+    @if (isBorrower)
+    {
+        @* Borrower links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="MyLoans" asp-action="Index">@L["MyLoans_Title"]</a>
+        </li>
+    }
+    @if (isStaff)
+    {
+        @* Librarian and Admin links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Dashboard" asp-action="Index">@L["Dashboard_Title"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Loans" asp-action="Index">@L["Loans_Title"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Authors" asp-action="Index">@L["Authors_Title"]</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">@L["Categories_Title"]</a>
+        </li>
+    }
+    @if (isAdmin)
+    {
+        @* Admin-only links *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">@L["Users_Title"]</a>
+        </li>
+    }
+</ul>

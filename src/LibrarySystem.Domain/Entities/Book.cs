@@ -6,27 +6,39 @@ public class Book
 {
     private Book() { }
 
-    public Book(string isbn, string title, int authorId,int categoryId)
+    public Book(string isbn, string title, int authorId, int categoryId)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        Isbn = isbn.Trim();
-        Title = title.Trim();
-        AuthorId  = authorId;
-        CategoryId = categoryId;
-
+        UpdateDetails(isbn, title, authorId, categoryId);
     }
 
-    public int Id { get; private set;}
+    public int Id { get; private set; }
     public string Isbn { get; private set; } = string.Empty;
     public string Title { get; private set; } = string.Empty;
-    public int AuthorId { get; private set;}
-    public Author ? Author { get; private set; }
+    public int AuthorId { get; private set; }
+    public Author? Author { get; private set; }
     public int CategoryId { get; private set; }
     public Category? Category { get; private set; }
     public int TotalCopies { get; private set; }
     public int AvailableCopies { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
+
+    public void UpdateDetails(string isbn, string title, int authorId, int categoryId)
+    {
+        // Check the ISBN after removing hyphens, so "---" counts as empty too.
+        var normalizedIsbn = NormalizeIsbn(isbn ?? "");
+        if (normalizedIsbn == "") throw new DomainException("Book_IsbnRequired");
+        if (string.IsNullOrWhiteSpace(title)) throw new DomainException("Book_TitleRequired");
+
+        Isbn = normalizedIsbn;
+        Title = title.Trim();
+        AuthorId = authorId;
+        CategoryId = categoryId;
+    }
+
+    // "978-0-13-235088-4" and "9780132350884" are the same ISBN, so keep one form.
+    // Without this, the same book could be added twice.
+    public static string NormalizeIsbn(string isbn) =>
+        isbn.Replace("-", "").Replace(" ", "").Trim().ToUpperInvariant();
 
     public void AddCopies(int quantity)
     {
@@ -57,6 +69,6 @@ public class Book
 
     private static void EnsurePositive(int quantity)
     {
-        if(quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
+        if (quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
     }
 }

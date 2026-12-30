@@ -1,0 +1,14 @@
+@model LibrarySystem.Web.Models.Users.UserViewModel
+@{
+    ViewData["Title"] = L["User_Deactivate"];
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>@L["User_DeactivateConfirm"]</p>
+<p><strong>@Model.FullName</strong> (<bdi>@Model.Email</bdi>)</p>
+
+<form asp-action="Deactivate" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">@L["Action_Deactivate"]</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">@L["Action_Cancel"]</a>
+</form>
