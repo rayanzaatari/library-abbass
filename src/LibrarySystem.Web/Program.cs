@@ -9,6 +9,7 @@ using LibrarySystem.Infrastructure.Persistence.Repositories;
 using System.Globalization;
 using LibrarySystem.Web;
 using LibrarySystem.Web.Identity;
+using LibrarySystem.Web.Localization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,8 @@ builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) =>
             factory.Create(typeof(SharedResource)));
+// The messages MVC writes itself, such as "abc" typed in a number field.
+builder.Services.ConfigureOptions<LocalizedModelBindingMessages>();
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
 
