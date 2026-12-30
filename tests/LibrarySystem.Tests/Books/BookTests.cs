@@ -3,6 +3,7 @@ using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Tests.Books;
 
+// StockTests checks AddCopies and RemoveCopies. These tests check what a loan does to the stock.
 public class BookTests
 {
     [Fact]
@@ -11,53 +12,6 @@ public class BookTests
         var book = CreateBook(copies: 0);
 
         AssertStock(book, total: 0, available: 0);
-    }
-
-    [Fact]
-    public void Adding_copies_raises_total_and_available()
-    {
-        var book = CreateBook(copies: 2);
-
-        book.AddCopies(3);
-
-        AssertStock(book, total: 5, available: 5);
-    }
-
-    [Fact]
-    public void Removing_copies_lowers_total_and_available()
-    {
-        var book = CreateBook(copies: 5);
-
-        book.RemoveCopies(2);
-
-        AssertStock(book, total: 3, available: 3);
-    }
-
-    [Fact]
-    public void Copies_on_loan_cannot_be_removed()
-    {
-        var book = CreateBook(copies: 3);
-        book.CheckOut();
-
-        var error = Assert.Throws<DomainException>(() => book.RemoveCopies(3));
-
-        Assert.Equal("Stock_NotEnoughAvailable", error.Code);
-        AssertStock(book, total: 3, available: 2);
-    }
-
-    [Theory]
-    [InlineData(0)]
-    [InlineData(-1)]
-    public void A_quantity_below_one_is_refused(int quantity)
-    {
-        var book = CreateBook(copies: 2);
-
-        var addError = Assert.Throws<DomainException>(() => book.AddCopies(quantity));
-        var removeError = Assert.Throws<DomainException>(() => book.RemoveCopies(quantity));
-
-        Assert.Equal("Stock_QuantityMustBePositive", addError.Code);
-        Assert.Equal("Stock_QuantityMustBePositive", removeError.Code);
-        AssertStock(book, total: 2, available: 2);
     }
 
     [Fact]
