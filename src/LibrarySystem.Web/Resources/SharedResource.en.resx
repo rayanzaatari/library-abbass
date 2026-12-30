@@ -605,4 +605,16 @@
   <data name="Book_TitleRequired" xml:space="preserve">
     <value>Enter the book's title.</value>
   </data>
+  <data name="Validation_NotValid" xml:space="preserve">
+    <value>The {0} field is not valid.</value>
+  </data>
+  <data name="Validation_Number" xml:space="preserve">
+    <value>The {0} field must be a whole number.</value>
+  </data>
+  <data name="Validation_ValueNotValid" xml:space="preserve">
+    <value>This value is not valid.</value>
+  </data>
+  <data name="Validation_ValueRequired" xml:space="preserve">
+    <value>A value is required.</value>
+  </data>
 </root>

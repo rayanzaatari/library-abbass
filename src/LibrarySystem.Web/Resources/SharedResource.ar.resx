@@ -605,4 +605,16 @@
   <data name="Book_TitleRequired" xml:space="preserve">
     <value>أدخل عنوان الكتاب.</value>
   </data>
+  <data name="Validation_NotValid" xml:space="preserve">
+    <value>قيمة حقل {0} غير صالحة.</value>
+  </data>
+  <data name="Validation_Number" xml:space="preserve">
+    <value>يجب أن يكون حقل {0} رقماً صحيحاً.</value>
+  </data>
+  <data name="Validation_ValueNotValid" xml:space="preserve">
+    <value>هذه القيمة غير صالحة.</value>
+  </data>
+  <data name="Validation_ValueRequired" xml:space="preserve">
+    <value>يجب إدخال قيمة.</value>
+  </data>
 </root>
