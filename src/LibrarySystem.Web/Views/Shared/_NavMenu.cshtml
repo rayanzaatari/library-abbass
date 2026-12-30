@@ -1,5 +1,6 @@
 @* Main menu. Hiding a link is only for convenience: the controller behind it
-   must still have [Authorize(Roles = ...)], because anyone can type the URL. *@
+   must still have [Authorize(Roles = ...)], because anyone can type the URL.
+   The library's name, before the menu, is the link to the home page. *@
 @{
     var isAdmin = User.IsInRole(AppRoles.Admin);
     var isStaff = isAdmin || User.IsInRole(AppRoles.Librarian);
@@ -7,10 +8,6 @@
 }
 
 <ul class="navbar-nav flex-grow-1">
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@L["Nav_Home"]</a>
-    </li>
-
     @if (User.Identity?.IsAuthenticated == true)
     {
         <li class="nav-item">

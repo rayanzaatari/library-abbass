@@ -44,9 +44,6 @@
   <data name="App_Name" xml:space="preserve">
     <value>Library System</value>
   </data>
-  <data name="Nav_Home" xml:space="preserve">
-    <value>Home</value>
-  </data>
   <data name="Nav_Privacy" xml:space="preserve">
     <value>Privacy</value>
   </data>
