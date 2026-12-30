@@ -1,10 +1,13 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using LibrarySystem.Web.Models;
 
 namespace LibrarySystem.Web.Controllers;
 
+// Public on purpose: visitors need the home page and the error pages before they sign in.
+[AllowAnonymous]
 public class HomeController(ILogger<HomeController> logger) : Controller
 {
     public IActionResult Index()
