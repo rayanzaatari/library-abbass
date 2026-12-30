@@ -49,7 +49,7 @@ public sealed class BookServiceTests : IDisposable
     {
         await AddTwoBooksAsync();
 
-        var books = await _service.SearchAsync(search, categoryId: null);
+        var books = (await _service.SearchAsync(search, categoryId: null)).Items;
 
         Assert.Equal(expectedTitle, Assert.Single(books).Title);
     }
@@ -62,7 +62,7 @@ public sealed class BookServiceTests : IDisposable
     {
         await AddTwoBooksAsync();
 
-        var books = await _service.SearchAsync(search, categoryId: null);
+        var books = (await _service.SearchAsync(search, categoryId: null)).Items;
 
         Assert.Equal(["Clean Code", "Harry Potter"], books.Select(b => b.Title));
     }
@@ -74,7 +74,7 @@ public sealed class BookServiceTests : IDisposable
     {
         await AddTwoBooksAsync();
 
-        Assert.Empty(await _service.SearchAsync(search, categoryId: null));
+        Assert.Empty((await _service.SearchAsync(search, categoryId: null)).Items);
     }
 
     [Fact]
@@ -82,8 +82,8 @@ public sealed class BookServiceTests : IDisposable
     {
         await AddTwoBooksAsync();
 
-        var fantasy = await _service.SearchAsync(null, _fantasy.Id);
-        var cleanInFantasy = await _service.SearchAsync("Clean", _fantasy.Id);
+        var fantasy = (await _service.SearchAsync(null, _fantasy.Id)).Items;
+        var cleanInFantasy = (await _service.SearchAsync("Clean", _fantasy.Id)).Items;
 
         Assert.Equal("Harry Potter", Assert.Single(fantasy).Title);
         Assert.Empty(cleanInFantasy);
@@ -162,7 +162,7 @@ public sealed class BookServiceTests : IDisposable
     private async Task<BookSummary> AddCleanCodeAsync()
     {
         await _service.CreateAsync("9780132350884", "Clean Code", _martin.Id, _programming.Id, 1);
-        return Assert.Single(await _service.SearchAsync(null, null));
+        return Assert.Single((await _service.SearchAsync(null, null)).Items);
     }
 
     // Always gives the same time, so a test can check the exact value that was saved.

@@ -1,8 +1,8 @@
 # Permission table
 
-Who can open each page and send each form. Every row was tested against the running app on 29 December 2026, with a visitor (not signed in) and one account per role.
+Who can open each page and send each form. [How it was tested](#how-it-was-tested) is at the end.
 
-- **Yes**: the page opens, or the form is accepted.
+- **Yes**: the page opens, or the form reaches its action, which then checks the values.
 - **Sign in**: the visitor is sent to the sign-in page.
 - **No**: the user is sent to the Access denied page, even when they type the URL.
 
@@ -27,6 +27,7 @@ Who can open each page and send each form. Every row was tested against the runn
 | Create, edit, delete an author | `/Authors/Create`, `/Authors/Edit/{id}`, `/Authors/Delete/{id}` | Sign in | No | Yes | Yes |
 | Categories | `/Categories` | Sign in | No | Yes | Yes |
 | Create, edit, delete a category | `/Categories/Create`, `/Categories/Edit/{id}`, `/Categories/Delete/{id}` | Sign in | No | Yes | Yes |
+| Dashboard | `/Dashboard` | Sign in | No | Yes | Yes |
 | Current and overdue loans | `/Loans`, `/Loans?overdueOnly=true` | Sign in | No | Yes | Yes |
 | Issue a loan | `/Loans/Create` | Sign in | No | Yes | Yes |
 | My loans | `/MyLoans` | Sign in | Yes | No | No |
@@ -57,6 +58,26 @@ Every form below was sent twice: once with its antiforgery token and once withou
 | Change a role | `/Users/ChangeRole/{id}` | Sign in | No | No | Yes |
 | Deactivate, activate a user | `/Users/Deactivate/{id}`, `/Users/Activate/{id}` | Sign in | No | No | Yes |
 
+## How it was tested
+
+On 30 December 2026 a script sent every request in the two tables to the app, running on SQL Server with a new database, and compared each answer with the table. All of them matched.
+
+| Who | Account | What the script saw |
+| --- | --- | --- |
+| Visitor | none, not signed in | Public pages opened. Every other page redirected to `/Account/Login`. |
+| Borrower | a new account made on the Register page | The catalogue and My loans opened. Staff and admin pages redirected to `/Account/AccessDenied`. |
+| Librarian | the librarian account created at start-up from the settings | The dashboard, books, stock, authors, categories and loans opened. Users and My loans redirected to `/Account/AccessDenied`. |
+| Admin | the admin account created at start-up from the settings | Everything opened except My loans, which redirected to `/Account/AccessDenied`. |
+
+- The pages were opened for a real book, author, category and user.
+- The forms were sent empty, or for an id that does not exist, so that nothing was changed. This tests who can reach a form, not what the form does.
+- Sign out was sent last, once per role. After it, `/Books` redirected to `/Account/Login`.
+
 ## How it is kept correct
 
-`AuthorizationRulesTests` fails if a new action has neither `[Authorize]` nor `[AllowAnonymous]`, if another page becomes public, or if a POST has no `[ValidateAntiForgeryToken]`.
+`AuthorizationRulesTests` fails if:
+
+- a new action has neither `[Authorize]` nor `[AllowAnonymous]`, or another page becomes public;
+- the roles change on Users (Admin), on Dashboard, Loans, Stock, Authors or Categories (Admin and Librarian), or on My loans (Borrower);
+- creating or editing a book is opened to anyone other than an Admin or a Librarian;
+- a POST has no `[ValidateAntiForgeryToken]`.

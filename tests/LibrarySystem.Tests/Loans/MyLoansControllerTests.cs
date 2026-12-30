@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.Loans;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Domain.Constants;
@@ -24,8 +25,9 @@ public class MyLoansControllerTests
 
         await controller.Index();
 
-        Assert.Equal(["me"], service.RequestedIds);
-        Assert.Empty(typeof(MyLoansController).GetMethod(nameof(MyLoansController.Index))!.GetParameters());
+        Assert.Equal(["me", "me"], service.RequestedIds);
+        var parameters = typeof(MyLoansController).GetMethod(nameof(MyLoansController.Index))!.GetParameters();
+        Assert.Equal(["page"], parameters.Select(p => p.Name));
     }
 
     [Fact]
@@ -47,17 +49,17 @@ public class MyLoansControllerTests
     }
 
     [Fact]
-    public async Task Current_loans_are_sorted_by_due_date_and_past_loans_by_latest_return()
+    public async Task The_page_shows_current_and_past_loans_and_passes_the_page_number_on()
     {
-        var service = new FakeLoanService(
-            Loan(1, due: 9), Loan(2, due: 5), Loan(3, due: 5, returned: 2), Loan(4, due: 5, returned: 4));
+        var service = new FakeLoanService(Loan(1, due: 9), Loan(3, due: 5, returned: 2));
         var controller = CreateController(service, new Claim(ClaimTypes.NameIdentifier, "me"));
 
-        var view = Assert.IsType<ViewResult>(await controller.Index());
+        var view = Assert.IsType<ViewResult>(await controller.Index(page: 2));
         var model = Assert.IsType<MyLoansViewModel>(view.Model);
 
-        Assert.Equal([2, 1], model.Current.Select(l => l.Id));
-        Assert.Equal([4, 3], model.Past.Select(l => l.Id));
+        Assert.Equal(1, Assert.Single(model.Current).Id);
+        Assert.Equal(3, Assert.Single(model.Past).Id);
+        Assert.Equal(2, model.Pager.Page);
     }
 
     private static BorrowerLoanSummary Loan(int id, int due, int? returned = null) =>
@@ -76,14 +78,21 @@ public class MyLoansControllerTests
     {
         public List<string> RequestedIds { get; } = [];
 
-        public Task<IReadOnlyList<BorrowerLoanSummary>> GetForBorrowerAsync(string borrowerId)
+        public Task<IReadOnlyList<BorrowerLoanSummary>> GetCurrentForBorrowerAsync(string borrowerId)
         {
             RequestedIds.Add(borrowerId);
-            return Task.FromResult<IReadOnlyList<BorrowerLoanSummary>>(loans);
+            return Task.FromResult<IReadOnlyList<BorrowerLoanSummary>>(loans.Where(l => l.ReturnedAtUtc is null).ToList());
+        }
+
+        public Task<PagedResult<BorrowerLoanSummary>> GetPastForBorrowerAsync(string borrowerId, int page = 1)
+        {
+            RequestedIds.Add(borrowerId);
+            var past = loans.Where(l => l.ReturnedAtUtc is not null).ToList();
+            return Task.FromResult(new PagedResult<BorrowerLoanSummary>(past, page, Paging.PageSize, 15));
         }
 
         public Task<IReadOnlyList<UserSummary>> GetBorrowersAsync() => throw new NotSupportedException();
-        public Task<IReadOnlyList<LoanSummary>> GetActiveAsync(bool overdueOnly) => throw new NotSupportedException();
+        public Task<PagedResult<LoanSummary>> GetActiveAsync(bool overdueOnly, int page = 1) => throw new NotSupportedException();
         public Task<Loan> IssueAsync(int bookId, string borrowerId) => throw new NotSupportedException();
         public Task<bool> ReturnAsync(int loanId) => throw new NotSupportedException();
     }

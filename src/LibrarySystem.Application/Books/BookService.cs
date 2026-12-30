@@ -1,5 +1,6 @@
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 
@@ -13,11 +14,13 @@ public class BookService(
     ICategoryRepository categories,
     TimeProvider clock) : IBookService
 {
-    public Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId)
+    public Task<PagedResult<BookSummary>> SearchAsync(string? search, int? categoryId, int page = 1)
     {
         search = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
-        return books.SearchAsync(search, categoryId);
+        return books.SearchAsync(search, categoryId, page, Paging.PageSize);
     }
+
+    public Task<IReadOnlyList<BookSummary>> GetAllAsync() => books.GetAllAsync();
 
     public Task<BookSummary?> GetAsync(int id) => books.GetSummaryAsync(id);
 

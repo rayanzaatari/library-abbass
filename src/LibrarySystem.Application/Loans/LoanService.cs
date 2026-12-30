@@ -1,4 +1,5 @@
 using LibrarySystem.Application.Books;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Constants;
@@ -16,11 +17,14 @@ public class LoanService(
     public async Task<IReadOnlyList<UserSummary>> GetBorrowersAsync() =>
         (await users.GetAllAsync()).Where(CanBorrow).ToList();
 
-    public Task<IReadOnlyList<LoanSummary>> GetActiveAsync(bool overdueOnly) =>
-        loans.GetActiveAsync(clock.GetUtcNow().UtcDateTime, overdueOnly);
+    public Task<PagedResult<LoanSummary>> GetActiveAsync(bool overdueOnly, int page = 1) =>
+        loans.GetActiveAsync(clock.GetUtcNow().UtcDateTime, overdueOnly, page, Paging.PageSize);
 
-    public Task<IReadOnlyList<BorrowerLoanSummary>> GetForBorrowerAsync(string borrowerId) =>
-        loans.GetForBorrowerAsync(borrowerId, clock.GetUtcNow().UtcDateTime);
+    public Task<IReadOnlyList<BorrowerLoanSummary>> GetCurrentForBorrowerAsync(string borrowerId) =>
+        loans.GetCurrentForBorrowerAsync(borrowerId, clock.GetUtcNow().UtcDateTime);
+
+    public Task<PagedResult<BorrowerLoanSummary>> GetPastForBorrowerAsync(string borrowerId, int page = 1) =>
+        loans.GetPastForBorrowerAsync(borrowerId, page, Paging.PageSize);
 
     public async Task<Loan> IssueAsync(int bookId, string borrowerId)
     {

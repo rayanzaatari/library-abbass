@@ -1,6 +1,7 @@
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Application.Dashboard;
 using LibrarySystem.Application.Loans;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Infrastructure.Identity;
@@ -9,6 +10,7 @@ using LibrarySystem.Infrastructure.Persistence.Repositories;
 using System.Globalization;
 using LibrarySystem.Web;
 using LibrarySystem.Web.Identity;
+using LibrarySystem.Web.Localization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +40,8 @@ builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (type, factory) =>
             factory.Create(typeof(SharedResource)));
+// The messages MVC writes itself, such as "abc" typed in a number field.
+builder.Services.ConfigureOptions<LocalizedModelBindingMessages>();
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
 
@@ -52,6 +56,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 // The lending limits come from appsettings.json. A value below 1 stops the app at startup.
 builder.Services.AddOptions<LoanSettings>()
     .BindConfiguration("Loans")

@@ -9,13 +9,13 @@
 }
 
 <form asp-controller="Language" asp-action="SetLanguage" asp-route-returnUrl="@returnUrl"
-      method="post" class="d-flex align-items-center me-sm-3" role="group" aria-label="@L["Language_Label"]">
+      method="post" class="d-flex align-items-center gap-1 my-2 my-xl-0 me-xl-3" role="group" aria-label="@L["Language_Label"]">
     @foreach (var culture in cultures)
     {
         var isCurrent = culture.Name == currentCulture;
         @* Each language is shown in its own language (English, العربية, français). *@
         <button type="submit" name="culture" value="@culture.Name" lang="@culture.Name"
-                class="btn btn-sm @(isCurrent ? "btn-primary" : "btn-outline-secondary") ms-1"
+                class="btn btn-sm @(isCurrent ? "btn-primary" : "btn-outline-secondary")"
                 aria-pressed="@(isCurrent ? "true" : "false")">
             @culture.NativeName
         </button>

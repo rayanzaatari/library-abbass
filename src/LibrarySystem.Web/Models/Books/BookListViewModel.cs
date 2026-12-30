@@ -1,3 +1,4 @@
+using LibrarySystem.Web.Models.Shared;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace LibrarySystem.Web.Models.Books;
@@ -9,5 +10,6 @@ public class BookListViewModel
     public int? CategoryId { get; init; }
     public IReadOnlyList<SelectListItem> Categories { get; init; } = [];
     public IReadOnlyList<BookViewModel> Books { get; init; } = [];
+    public PagerViewModel Pager { get; init; } = new();
     public bool IsFiltered => !string.IsNullOrWhiteSpace(Search) || CategoryId is not null;
 }
