@@ -5,6 +5,7 @@ using LibrarySystem.Domain.Entities;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using LibrarySystem.Infrastructure.Persistence.Repositories;
+using LibrarySystem.Tests.Fakes;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -18,7 +19,7 @@ public sealed class LoanServiceTests : IDisposable
     private readonly TestDatabase _database = new();
     private readonly LibraryDbContext _context;
     private readonly LoanService _service;
-    private readonly TestClock _clock = new();
+    private readonly FakeClock _clock = new(Now);
     private readonly TestLogger _logger = new();
     private readonly string _borrowerId;
     private readonly string _otherBorrowerId;
@@ -228,7 +229,7 @@ public sealed class LoanServiceTests : IDisposable
     public async Task Returning_a_loan_saves_the_date_and_puts_one_copy_back()
     {
         var loan = await _service.IssueAsync(_bookIds[0], _borrowerId);
-        _clock.Current = Now.AddDays(5);
+        _clock.Now = Now.AddDays(5);
 
         Assert.True(await _service.ReturnAsync(loan.Id));
 
@@ -243,7 +244,7 @@ public sealed class LoanServiceTests : IDisposable
         var loan = await _service.IssueAsync(_bookIds[0], _borrowerId);
         await _service.IssueAsync(_bookIds[0], _otherBorrowerId);
         await _service.ReturnAsync(loan.Id);
-        _clock.Current = Now.AddDays(1);
+        _clock.Now = Now.AddDays(1);
 
         var error = await Assert.ThrowsAsync<DomainException>(() => _service.ReturnAsync(loan.Id));
 
@@ -284,9 +285,9 @@ public sealed class LoanServiceTests : IDisposable
     {
         await _service.IssueAsync(_bookIds[0], _borrowerId);
         var returnedLate = await _service.IssueAsync(_bookIds[1], _borrowerId);
-        _clock.Current = Now.AddDays(10);
+        _clock.Now = Now.AddDays(10);
         await _service.IssueAsync(_bookIds[2], _otherBorrowerId);
-        _clock.Current = Now.AddDays(15);
+        _clock.Now = Now.AddDays(15);
         await _service.ReturnAsync(returnedLate.Id);
 
         var overdue = Assert.Single(await _service.GetActiveAsync(overdueOnly: true));
@@ -304,10 +305,10 @@ public sealed class LoanServiceTests : IDisposable
     {
         await _service.IssueAsync(_bookIds[0], _borrowerId);
 
-        _clock.Current = Now.AddDays(14);
+        _clock.Now = Now.AddDays(14);
         Assert.Empty(await _service.GetActiveAsync(overdueOnly: true));
 
-        _clock.Current = _clock.Current.AddSeconds(1);
+        _clock.Now = _clock.Now.AddSeconds(1);
         Assert.Single(await _service.GetActiveAsync(overdueOnly: true));
     }
 
@@ -330,7 +331,7 @@ public sealed class LoanServiceTests : IDisposable
     {
         var returnedLate = await _service.IssueAsync(_bookIds[0], _borrowerId);
         await _service.IssueAsync(_bookIds[1], _borrowerId);
-        _clock.Current = Now.AddDays(15);
+        _clock.Now = Now.AddDays(15);
         await _service.ReturnAsync(returnedLate.Id);
 
         var loans = await _service.GetForBorrowerAsync(_borrowerId);
@@ -388,13 +389,6 @@ public sealed class LoanServiceTests : IDisposable
         var book = await saved.Books.SingleAsync(b => b.Id == bookId);
         Assert.Equal(total, book.TotalCopies);
         Assert.Equal(available, book.AvailableCopies);
-    }
-
-    private class TestClock : TimeProvider
-    {
-        public DateTimeOffset Current { get; set; } = Now;
-
-        public override DateTimeOffset GetUtcNow() => Current;
     }
 
     private class TestLogger : ILogger<LoanRepository>
