@@ -1,6 +1,19 @@
 @model LibrarySystem.Web.Models.Books.BookFormViewModel
 @* The fields shared by the create and edit pages. *@
 
+@if (Model.Authors.Count == 0)
+{
+    <div class="alert alert-warning" role="alert">
+        @L["Book_NoAuthors"] <a class="alert-link" asp-controller="Authors" asp-action="Create">@L["Author_Create"]</a>
+    </div>
+}
+@if (Model.Categories.Count == 0)
+{
+    <div class="alert alert-warning" role="alert">
+        @L["Book_NoCategories"] <a class="alert-link" asp-controller="Categories" asp-action="Create">@L["Category_Create"]</a>
+    </div>
+}
+
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 <div class="mb-3">

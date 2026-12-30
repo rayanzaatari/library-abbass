@@ -49,6 +49,7 @@ public class AccountController(
         await userManager.AddToRoleAsync(user, AppRoles.Borrower);
 
         await signInManager.SignInAsync(user, isPersistent: false);
+        TempData["Success"] = localizer["Register_Success"].Value;
         return RedirectToAction("Index", "Home");
     }
 

@@ -617,4 +617,19 @@
   <data name="Validation_ValueRequired" xml:space="preserve">
     <value>يجب إدخال قيمة.</value>
   </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>تم إنشاء حسابك. أهلاً بك في المكتبة!</value>
+  </data>
+  <data name="Loan_NoBorrowers" xml:space="preserve">
+    <value>لا يوجد مستعيرون مفعّلون بعد. يجب أن ينشئ المستعير حساباً قبل أن تتمكن من إعارته كتاباً.</value>
+  </data>
+  <data name="Loan_NoBooks" xml:space="preserve">
+    <value>لا توجد كتب للإعارة بعد.</value>
+  </data>
+  <data name="Book_NoAuthors" xml:space="preserve">
+    <value>لا يوجد مؤلفون بعد. أضف مؤلفاً قبل إضافة كتاب.</value>
+  </data>
+  <data name="Book_NoCategories" xml:space="preserve">
+    <value>لا توجد فئات بعد. أضف فئة قبل إضافة كتاب.</value>
+  </data>
 </root>

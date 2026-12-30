@@ -617,4 +617,19 @@
   <data name="Validation_ValueRequired" xml:space="preserve">
     <value>Une valeur est obligatoire.</value>
   </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>Votre compte a été créé. Bienvenue à la bibliothèque !</value>
+  </data>
+  <data name="Loan_NoBorrowers" xml:space="preserve">
+    <value>Il n'y a pas encore d'emprunteurs actifs. Un emprunteur doit s'inscrire avant que vous puissiez lui prêter un livre.</value>
+  </data>
+  <data name="Loan_NoBooks" xml:space="preserve">
+    <value>Il n'y a pas encore de livres à prêter.</value>
+  </data>
+  <data name="Book_NoAuthors" xml:space="preserve">
+    <value>Il n'y a pas encore d'auteurs. Ajoutez un auteur avant d'ajouter un livre.</value>
+  </data>
+  <data name="Book_NoCategories" xml:space="preserve">
+    <value>Il n'y a pas encore de catégories. Ajoutez une catégorie avant d'ajouter un livre.</value>
+  </data>
 </root>

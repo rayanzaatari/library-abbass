@@ -1,4 +1,5 @@
 using LibrarySystem.Application.Categories;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -30,18 +31,41 @@ public class CategoryRepository(LibraryDbContext context) : ICategoryRepository
     public async Task AddAsync(Category category)
     {
         context.Categories.Add(category);
-        await context.SaveChangesAsync();
+        await SaveNameAsync();
     }
 
     public async Task UpdateAsync(Category category)
     {
         context.Categories.Update(category);
-        await context.SaveChangesAsync();
+        await SaveNameAsync();
     }
 
     public async Task DeleteAsync(Category category)
     {
         context.Categories.Remove(category);
-        await context.SaveChangesAsync();
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        // CategoryService already checks for books, but one can be added at the same moment.
+        // The foreign key then refuses the delete.
+        catch (DbUpdateException ex) when (ex.IsStillInUse())
+        {
+            throw new DomainException("Category_HasBooks");
+        }
+    }
+
+    // CategoryService already checks the name, but two people can pass that check at
+    // the same moment. The unique index on Name then refuses the second one.
+    private async Task SaveNameAsync()
+    {
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.IsDuplicateKey())
+        {
+            throw new DomainException("Category_NameTaken");
+        }
     }
 }

@@ -617,4 +617,19 @@
   <data name="Validation_ValueRequired" xml:space="preserve">
     <value>A value is required.</value>
   </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>Your account was created. Welcome to the library!</value>
+  </data>
+  <data name="Loan_NoBorrowers" xml:space="preserve">
+    <value>There are no active borrowers yet. A borrower must register before you can issue a loan.</value>
+  </data>
+  <data name="Loan_NoBooks" xml:space="preserve">
+    <value>There are no books to lend yet.</value>
+  </data>
+  <data name="Book_NoAuthors" xml:space="preserve">
+    <value>There are no authors yet. Add an author before you add a book.</value>
+  </data>
+  <data name="Book_NoCategories" xml:space="preserve">
+    <value>There are no categories yet. Add a category before you add a book.</value>
+  </data>
 </root>
