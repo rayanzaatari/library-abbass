@@ -1,4 +1,5 @@
 using System.Reflection;
+using LibrarySystem.Domain.Constants;
 using LibrarySystem.Web.Controllers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -46,6 +47,29 @@ public class AuthorizationRulesTests
 
         Assert.NotEmpty(posts);
         Assert.Empty(posts.Where(a => !Has<ValidateAntiForgeryTokenAttribute>(a)).Select(Name));
+    }
+
+    // If a controller is opened to the wrong role by mistake, this test fails.
+    [Theory]
+    [InlineData(typeof(UsersController), AppRoles.Admin)]
+    [InlineData(typeof(LoansController), AppRoles.Staff)]
+    [InlineData(typeof(StockController), AppRoles.Staff)]
+    [InlineData(typeof(AuthorsController), AppRoles.Staff)]
+    [InlineData(typeof(CategoriesController), AppRoles.Staff)]
+    [InlineData(typeof(MyLoansController), AppRoles.Borrower)]
+    public void Each_controller_is_open_only_to_its_roles(Type controller, string expectedRoles) =>
+        Assert.Equal(expectedRoles, controller.GetCustomAttribute<AuthorizeAttribute>()!.Roles);
+
+    // Everyone who is signed in can read the catalogue, but only staff can change it.
+    [Theory]
+    [InlineData(nameof(BooksController.Create))]
+    [InlineData(nameof(BooksController.Edit))]
+    public void Only_staff_can_change_books(string action)
+    {
+        var methods = Actions.Where(a => a.DeclaringType == typeof(BooksController) && a.Name == action).ToList();
+
+        Assert.Equal(2, methods.Count);   // the GET and the POST
+        Assert.All(methods, m => Assert.Equal(AppRoles.Staff, m.GetCustomAttribute<AuthorizeAttribute>()?.Roles));
     }
 
     // The attribute can be on the action itself or on its controller.
