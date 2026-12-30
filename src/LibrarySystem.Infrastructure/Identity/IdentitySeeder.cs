@@ -57,25 +57,32 @@ public static class IdentitySeeder
         var user = await userManager.FindByEmailAsync(email);
         if (user is null)
         {
-            user = new ApplicationUser
-            {
-                UserName = email,
-                Email = email,
-                EmailConfirmed = true,
-                FullName = section["FullName"] ?? role,
-            };
-
-            var result = await userManager.CreateAsync(user, password);
-            if (!result.Succeeded)
-            {
-                var errors = string.Join(" ", result.Errors.Select(e => e.Description));
-                throw new InvalidOperationException($"Could not seed the {role} account: {errors}");
-            }
+            user = await CreateUserAsync(userManager, email, password, section["FullName"] ?? role);
         }
 
         if (!await userManager.IsInRoleAsync(user, role))
         {
             await userManager.AddToRoleAsync(user, role);
         }
+    }
+
+    private static async Task<ApplicationUser> CreateUserAsync(
+        UserManager<ApplicationUser> userManager, string email, string password, string fullName)
+    {
+        var user = new ApplicationUser
+        {
+            UserName = email,
+            Email = email,
+            EmailConfirmed = true,
+            FullName = fullName,
+        };
+
+        var result = await userManager.CreateAsync(user, password);
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(" ", result.Errors.Select(e => e.Description));
+            throw new InvalidOperationException($"Could not seed the account {email}: {errors}");
+        }
+        return user;
     }
 }

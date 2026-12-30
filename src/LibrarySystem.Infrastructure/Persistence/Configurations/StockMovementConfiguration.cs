@@ -14,5 +14,5 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
             .OnDelete(DeleteBehavior.Restrict);
         builder.ToTable(t => t.HasCheckConstraint("CK_StockMovements_Quantity", "[Quantity] > 0"));
     }
-} 
+}
 
