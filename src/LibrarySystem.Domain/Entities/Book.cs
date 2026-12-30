@@ -24,9 +24,12 @@ public class Book
 
     public void UpdateDetails(string isbn, string title, int authorId, int categoryId)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        Isbn = NormalizeIsbn(isbn);
+        // Check the ISBN after removing hyphens, so "---" counts as empty too.
+        var normalizedIsbn = NormalizeIsbn(isbn ?? "");
+        if (normalizedIsbn == "") throw new DomainException("Book_IsbnRequired");
+        if (string.IsNullOrWhiteSpace(title)) throw new DomainException("Book_TitleRequired");
+
+        Isbn = normalizedIsbn;
         Title = title.Trim();
         AuthorId = authorId;
         CategoryId = categoryId;
