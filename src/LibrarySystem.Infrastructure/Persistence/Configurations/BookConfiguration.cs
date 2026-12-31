@@ -6,7 +6,7 @@ namespace LibrarySystem.Infrastructure.Persistence.Configurations;
 
 public class BookConfiguration : IEntityTypeConfiguration<Book>
 {
-    public void Configure(EntityTypeBuilder<Book> builder )
+    public void Configure(EntityTypeBuilder<Book> builder)
     {
         builder.Property(b => b.Isbn).HasMaxLength(20).IsRequired();
         builder.HasIndex(b => b.Isbn).IsUnique();

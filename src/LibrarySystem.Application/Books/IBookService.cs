@@ -1,10 +1,12 @@
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Application.Books;
 
 public interface IBookService
 {
-    Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId);
+    Task<PagedResult<BookSummary>> SearchAsync(string? search, int? categoryId, int page = 1);
+    Task<IReadOnlyList<BookSummary>> GetAllAsync();
     Task<BookSummary?> GetAsync(int id);
     Task CreateAsync(string isbn, string title, int authorId, int categoryId, int openingStock);
 

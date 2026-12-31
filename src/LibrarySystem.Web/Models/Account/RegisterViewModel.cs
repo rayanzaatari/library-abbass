@@ -11,6 +11,7 @@ public class RegisterViewModel
 
     [Required(ErrorMessage = "Validation_Required")]
     [EmailAddress(ErrorMessage = "Validation_Email")]
+    [StringLength(256, ErrorMessage = "Validation_StringLength")]
     [Display(Name = "Field_Email")]
     public string Email { get; set; } = string.Empty;
 

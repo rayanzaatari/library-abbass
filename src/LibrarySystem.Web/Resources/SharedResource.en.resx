@@ -44,9 +44,6 @@
   <data name="App_Name" xml:space="preserve">
     <value>Library System</value>
   </data>
-  <data name="Nav_Home" xml:space="preserve">
-    <value>Home</value>
-  </data>
   <data name="Nav_Privacy" xml:space="preserve">
     <value>Privacy</value>
   </data>
@@ -604,5 +601,59 @@
   </data>
   <data name="Book_TitleRequired" xml:space="preserve">
     <value>Enter the book's title.</value>
+  </data>
+  <data name="Validation_NotValid" xml:space="preserve">
+    <value>The {0} field is not valid.</value>
+  </data>
+  <data name="Validation_Number" xml:space="preserve">
+    <value>The {0} field must be a whole number.</value>
+  </data>
+  <data name="Validation_ValueNotValid" xml:space="preserve">
+    <value>This value is not valid.</value>
+  </data>
+  <data name="Validation_ValueRequired" xml:space="preserve">
+    <value>A value is required.</value>
+  </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>Your account was created. Welcome to the library!</value>
+  </data>
+  <data name="Loan_NoBorrowers" xml:space="preserve">
+    <value>There are no active borrowers yet. A borrower must register before you can issue a loan.</value>
+  </data>
+  <data name="Loan_NoBooks" xml:space="preserve">
+    <value>There are no books to lend yet.</value>
+  </data>
+  <data name="Book_NoAuthors" xml:space="preserve">
+    <value>There are no authors yet. Add an author before you add a book.</value>
+  </data>
+  <data name="Book_NoCategories" xml:space="preserve">
+    <value>There are no categories yet. Add a category before you add a book.</value>
+  </data>
+  <data name="Pager_Label" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Pager_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Pager_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Pager_Position" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>Available copies</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>Active loans</value>
+  </data>
+  <data name="Dashboard_OverdueLoans" xml:space="preserve">
+    <value>Overdue loans</value>
   </data>
 </root>

@@ -1,0 +1,46 @@
+@model LibrarySystem.Application.Dashboard.DashboardSummary
+@{
+    ViewData["Title"] = L["Dashboard_Title"];
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+@* "N0" writes a whole number the way the current language does: 1,234 or 1 234. *@
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">@L["Dashboard_Books"]</h2>
+                <p class="display-6 mb-0">@Model.Books.ToString("N0")</p>
+            </div>
+            <a class="card-footer" asp-controller="Books" asp-action="Index">@L["Books_Title"]</a>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">@L["Dashboard_AvailableCopies"]</h2>
+                <p class="display-6 mb-0">@Model.AvailableCopies.ToString("N0")</p>
+            </div>
+            <a class="card-footer" asp-controller="Loans" asp-action="Create">@L["Loan_Create"]</a>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">@L["Dashboard_ActiveLoans"]</h2>
+                <p class="display-6 mb-0">@Model.ActiveLoans.ToString("N0")</p>
+            </div>
+            <a class="card-footer" asp-controller="Loans" asp-action="Index">@L["Loans_Title"]</a>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 @(Model.OverdueLoans > 0 ? "border-danger" : "")">
+            <div class="card-body">
+                <h2 class="h6 text-muted">@L["Dashboard_OverdueLoans"]</h2>
+                <p class="display-6 mb-0 @(Model.OverdueLoans > 0 ? "text-danger" : "")">@Model.OverdueLoans.ToString("N0")</p>
+            </div>
+            <a class="card-footer" asp-controller="Loans" asp-action="Index" asp-route-overdueOnly="true">@L["Loans_OverdueTitle"]</a>
+        </div>
+    </div>
+</div>

@@ -28,11 +28,11 @@ public class StockMovement
     private StockMovement() { }
     public StockMovement(int bookId, StockMovementType type, StockMovementReason reason, int quantity, DateTime nowUtc)
     {
-        if(quantity <=0) throw new DomainException("Stock_QuantityMustBePositive");
-        if(bookId <= 0) throw new DomainException("Stock_InvalidBookId");
-        if(!IsAllowed(type, reason)) throw new DomainException("Stock_ReasonInvalid");
+        if (quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
+        if (bookId <= 0) throw new DomainException("Stock_InvalidBookId");
+        if (!IsAllowed(type, reason)) throw new DomainException("Stock_ReasonInvalid");
 
-        BookId = bookId;              
+        BookId = bookId;
         Type = type;
         Reason = reason;
         Quantity = quantity;

@@ -44,9 +44,6 @@
   <data name="App_Name" xml:space="preserve">
     <value>نظام المكتبة</value>
   </data>
-  <data name="Nav_Home" xml:space="preserve">
-    <value>الرئيسية</value>
-  </data>
   <data name="Nav_Privacy" xml:space="preserve">
     <value>الخصوصية</value>
   </data>
@@ -604,5 +601,59 @@
   </data>
   <data name="Book_TitleRequired" xml:space="preserve">
     <value>أدخل عنوان الكتاب.</value>
+  </data>
+  <data name="Validation_NotValid" xml:space="preserve">
+    <value>قيمة حقل {0} غير صالحة.</value>
+  </data>
+  <data name="Validation_Number" xml:space="preserve">
+    <value>يجب أن يكون حقل {0} رقماً صحيحاً.</value>
+  </data>
+  <data name="Validation_ValueNotValid" xml:space="preserve">
+    <value>هذه القيمة غير صالحة.</value>
+  </data>
+  <data name="Validation_ValueRequired" xml:space="preserve">
+    <value>يجب إدخال قيمة.</value>
+  </data>
+  <data name="Register_Success" xml:space="preserve">
+    <value>تم إنشاء حسابك. أهلاً بك في المكتبة!</value>
+  </data>
+  <data name="Loan_NoBorrowers" xml:space="preserve">
+    <value>لا يوجد مستعيرون مفعّلون بعد. يجب أن ينشئ المستعير حساباً قبل أن تتمكن من إعارته كتاباً.</value>
+  </data>
+  <data name="Loan_NoBooks" xml:space="preserve">
+    <value>لا توجد كتب للإعارة بعد.</value>
+  </data>
+  <data name="Book_NoAuthors" xml:space="preserve">
+    <value>لا يوجد مؤلفون بعد. أضف مؤلفاً قبل إضافة كتاب.</value>
+  </data>
+  <data name="Book_NoCategories" xml:space="preserve">
+    <value>لا توجد فئات بعد. أضف فئة قبل إضافة كتاب.</value>
+  </data>
+  <data name="Pager_Label" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Pager_Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Pager_Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Pager_Position" xml:space="preserve">
+    <value>صفحة {0} من {1}</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Dashboard_Books" xml:space="preserve">
+    <value>الكتب</value>
+  </data>
+  <data name="Dashboard_AvailableCopies" xml:space="preserve">
+    <value>النسخ المتاحة</value>
+  </data>
+  <data name="Dashboard_ActiveLoans" xml:space="preserve">
+    <value>الإعارات الحالية</value>
+  </data>
+  <data name="Dashboard_OverdueLoans" xml:space="preserve">
+    <value>الإعارات المتأخرة</value>
   </data>
 </root>

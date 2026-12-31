@@ -4,6 +4,7 @@ using LibrarySystem.Application.Categories;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Constants;
 using LibrarySystem.Web.Models.Books;
+using LibrarySystem.Web.Models.Shared;
 using LibrarySystem.Web.Models.Stock;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,16 +23,22 @@ public class BooksController(
     IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(string? search, int? categoryId)
+    public async Task<IActionResult> Index(string? search, int? categoryId, int page = 1)
     {
-        var books = await bookService.SearchAsync(search, categoryId);
+        var books = await bookService.SearchAsync(search, categoryId, page);
+
+        // Keep the search when the user goes to another page.
+        var routeValues = new Dictionary<string, string>();
+        if (!string.IsNullOrWhiteSpace(search)) routeValues["search"] = search;
+        if (categoryId is not null) routeValues["categoryId"] = categoryId.Value.ToString();
 
         return View(new BookListViewModel
         {
             Search = search,
             CategoryId = categoryId,
             Categories = await GetCategoryChoicesAsync(),
-            Books = books.Select(BookViewModel.From).ToList(),
+            Books = books.Items.Select(BookViewModel.From).ToList(),
+            Pager = PagerViewModel.From(books, routeValues),
         });
     }
 

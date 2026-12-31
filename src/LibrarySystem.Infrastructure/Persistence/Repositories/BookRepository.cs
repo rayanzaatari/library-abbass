@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using LibrarySystem.Application.Books;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -16,9 +17,9 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
         b.TotalCopies, b.AvailableCopies,
         b.RowVersion);
 
-    public async Task<IReadOnlyList<BookSummary>> SearchAsync(string? search, int? categoryId)
+    public async Task<PagedResult<BookSummary>> SearchAsync(string? search, int? categoryId, int page, int pageSize)
     {
-        // Each Where only adds to the query. The SQL is sent once, by ToListAsync.
+        // Each Where only adds to the query. The SQL is sent by ToPagedAsync.
         IQueryable<Book> query = context.Books;
 
         if (search is not null)
@@ -36,8 +37,11 @@ public class BookRepository(LibraryDbContext context) : IBookRepository
             query = query.Where(b => b.CategoryId == categoryId);
         }
 
-        return await query.OrderBy(b => b.Title).ThenBy(b => b.Id).Select(ToSummary).ToListAsync();
+        return await query.OrderBy(b => b.Title).ThenBy(b => b.Id).Select(ToSummary).ToPagedAsync(page, pageSize);
     }
+
+    public async Task<IReadOnlyList<BookSummary>> GetAllAsync() =>
+        await context.Books.OrderBy(b => b.Title).ThenBy(b => b.Id).Select(ToSummary).ToListAsync();
 
     public Task<BookSummary?> GetSummaryAsync(int id) =>
         context.Books.Where(b => b.Id == id).Select(ToSummary).FirstOrDefaultAsync();

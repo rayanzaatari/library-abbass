@@ -7,6 +7,17 @@
 
 <partial name="_StatusMessages" />
 
+@if (Model.Borrowers.Count == 0)
+{
+    <div class="alert alert-warning" role="alert">@L["Loan_NoBorrowers"]</div>
+}
+@if (Model.Books.Count == 0)
+{
+    <div class="alert alert-warning" role="alert">
+        @L["Loan_NoBooks"] <a class="alert-link" asp-controller="Books" asp-action="Create">@L["Book_Create"]</a>
+    </div>
+}
+
 <div class="row">
     <div class="col-md-6">
         <form asp-action="Create" method="post">

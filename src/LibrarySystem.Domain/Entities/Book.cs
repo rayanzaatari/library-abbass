@@ -6,16 +6,16 @@ public class Book
 {
     private Book() { }
 
-    public Book(string isbn, string title, int authorId,int categoryId)
+    public Book(string isbn, string title, int authorId, int categoryId)
     {
         UpdateDetails(isbn, title, authorId, categoryId);
     }
 
-    public int Id { get; private set;}
+    public int Id { get; private set; }
     public string Isbn { get; private set; } = string.Empty;
     public string Title { get; private set; } = string.Empty;
-    public int AuthorId { get; private set;}
-    public Author ? Author { get; private set; }
+    public int AuthorId { get; private set; }
+    public Author? Author { get; private set; }
     public int CategoryId { get; private set; }
     public Category? Category { get; private set; }
     public int TotalCopies { get; private set; }
@@ -69,6 +69,6 @@ public class Book
 
     private static void EnsurePositive(int quantity)
     {
-        if(quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
+        if (quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
     }
 }

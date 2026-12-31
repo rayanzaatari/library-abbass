@@ -1,0 +1,82 @@
+digraph LibraryDb {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.6, ranksep=1.1, fontname="Helvetica", label="LibraryDb: the library tables and the ASP.NET Core Identity tables they use\nPK = primary key, FK = foreign key, UQ = unique. Library foreign keys refuse to delete a row that is still used.", labelloc=b, fontsize=11];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#555555", arrowhead=none];
+
+  Authors [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>Authors</B></FONT></TD></TR>
+    <TR><TD>PK</TD><TD ALIGN="LEFT">Id</TD><TD PORT="id" ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Name</TD><TD ALIGN="LEFT">nvarchar(200)</TD></TR>
+  </TABLE>>];
+
+  Categories [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>Categories</B></FONT></TD></TR>
+    <TR><TD>PK</TD><TD ALIGN="LEFT">Id</TD><TD PORT="id" ALIGN="LEFT">int</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">Name</TD><TD ALIGN="LEFT">nvarchar(100)</TD></TR>
+  </TABLE>>];
+
+  Books [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>Books</B></FONT></TD></TR>
+    <TR><TD>PK</TD><TD ALIGN="LEFT">Id</TD><TD PORT="id" ALIGN="LEFT">int</TD></TR>
+    <TR><TD>UQ</TD><TD ALIGN="LEFT">Isbn</TD><TD ALIGN="LEFT">nvarchar(20)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Title</TD><TD ALIGN="LEFT">nvarchar(200)</TD></TR>
+    <TR><TD PORT="author">FK</TD><TD ALIGN="LEFT">AuthorId</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD PORT="category">FK</TD><TD ALIGN="LEFT">CategoryId</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">TotalCopies</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">AvailableCopies</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">RowVersion</TD><TD ALIGN="LEFT">rowversion</TD></TR>
+    <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT POINT-SIZE="9">CHECK 0 &lt;= AvailableCopies &lt;= TotalCopies</FONT></TD></TR>
+  </TABLE>>];
+
+  Loans [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>Loans</B></FONT></TD></TR>
+    <TR><TD>PK</TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD PORT="book">FK</TD><TD ALIGN="LEFT">BookId</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD PORT="borrower">FK</TD><TD ALIGN="LEFT">BorrowerId</TD><TD ALIGN="LEFT">nvarchar(450)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">BorrowedAtUtc</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">DueAtUtc</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">ReturnedAtUtc</TD><TD ALIGN="LEFT">datetime2 (null)</TD></TR>
+    <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT POINT-SIZE="9">UNIQUE (BorrowerId, BookId) WHERE ReturnedAtUtc IS NULL</FONT></TD></TR>
+  </TABLE>>];
+
+  StockMovements [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>StockMovements</B></FONT></TD></TR>
+    <TR><TD>PK</TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD PORT="book">FK</TD><TD ALIGN="LEFT">BookId</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Type</TD><TD ALIGN="LEFT">nvarchar(20)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Reason</TD><TD ALIGN="LEFT">nvarchar(20)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Quantity</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">CreatedAtUtc</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT POINT-SIZE="9">CHECK Quantity &gt; 0</FONT></TD></TR>
+  </TABLE>>];
+
+  AspNetUsers [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#5A6B7B"><FONT COLOR="white"><B>AspNetUsers</B></FONT></TD></TR>
+    <TR><TD PORT="id">PK</TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT" PORT="idr">nvarchar(450)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">FullName</TD><TD ALIGN="LEFT">nvarchar(max)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">IsActive</TD><TD ALIGN="LEFT">bit</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Email</TD><TD ALIGN="LEFT">nvarchar(256)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">PasswordHash</TD><TD ALIGN="LEFT">nvarchar(max)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">... other Identity columns</TD><TD ALIGN="LEFT"></TD></TR>
+  </TABLE>>];
+
+  AspNetUserRoles [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#5A6B7B"><FONT COLOR="white"><B>AspNetUserRoles</B></FONT></TD></TR>
+    <TR><TD PORT="user">PK, FK</TD><TD ALIGN="LEFT">UserId</TD><TD ALIGN="LEFT" PORT="userr">nvarchar(450)</TD></TR>
+    <TR><TD PORT="role">PK, FK</TD><TD ALIGN="LEFT">RoleId</TD><TD ALIGN="LEFT" PORT="roler">nvarchar(450)</TD></TR>
+  </TABLE>>];
+
+  AspNetRoles [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#5A6B7B"><FONT COLOR="white"><B>AspNetRoles</B></FONT></TD></TR>
+    <TR><TD PORT="id">PK</TD><TD ALIGN="LEFT">Id</TD><TD ALIGN="LEFT" PORT="idr">nvarchar(450)</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">Name</TD><TD ALIGN="LEFT">nvarchar(256)</TD></TR>
+  </TABLE>>];
+
+  AspNetUsers:idr:e -> Loans:borrower:w [label="1 : many"];
+  AspNetUsers:idr:e -> AspNetUserRoles:user:w [label="1 : many"];
+  AspNetRoles:idr:e -> AspNetUserRoles:role:w [label="1 : many"];
+  Authors:id:e -> Books:author:w [label="1 : many"];
+  Categories:id:e -> Books:category:w [label="1 : many"];
+  Books:id:e -> Loans:book:w [label="1 : many"];
+  Books:id:e -> StockMovements:book:w [label="1 : many"];
+}
