@@ -1,4 +1,5 @@
 using LibrarySystem.Application.Authors;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,6 +40,15 @@ public class AuthorRepository(LibraryDbContext context) : IAuthorRepository
     public async Task DeleteAsync(Author author)
     {
         context.Authors.Remove(author);
-        await context.SaveChangesAsync();
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        // AuthorService already checks for books, but one can be added at the same moment.
+        // The foreign key then refuses the delete.
+        catch (DbUpdateException ex) when (ex.IsStillInUse())
+        {
+            throw new DomainException("Author_HasBooks");
+        }
     }
 }
